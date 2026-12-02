@@ -27,3 +27,7 @@ Live measured **Email Deliverability (SPF/DMARC/MX/MTA-STS)** and **AI Search Re
 ## Support & Contact
 
 OmniForge · Agent Arena Studio — `agentarenastudio@proton.me` · [@agentarenastudi](https://x.com/agentarenastudi) · [Support Portal](https://api.shipbastion.com/support) · [14-Day Refund Policy](https://api.shipbastion.com/refund-policy)
+
+## 2026 Indie App Launch Readiness Benchmark (N = 100 Live Show HN Apps)
+
+Read the full anonymized passive study (HTTP security headers, SPF/DMARC, `/llms.txt` & AI crawlers): [2026 Indie Launch Benchmark](./indie-launch-benchmark-2026/) ([raw aggregate JSON](./indie-launch-benchmark-2026/benchmark_summary.json)).
