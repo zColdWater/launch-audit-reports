@@ -1,0 +1,792 @@
+{
+  "generated_at_utc": "2026-12-02T22:28:59.115Z",
+  "sample_size": 100,
+  "cohort": {
+    "source": "Hacker News Algolia API (tags=show_hn, points>=5)",
+    "date_range_utc": {
+      "earliest": "2026-11-21T10:21:01Z",
+      "latest": "2026-12-02T20:40:38Z"
+    },
+    "hn_points": {
+      "min": 5,
+      "median": 8,
+      "max": 628
+    },
+    "tld_distribution": {
+      ".com": 42,
+      ".ai": 11,
+      ".org": 9,
+      ".io": 9,
+      ".app": 8,
+      ".dev": 6,
+      ".tools": 1,
+      ".engineer": 1,
+      ".co": 1,
+      ".me": 1,
+      ".sh": 1,
+      ".online": 1,
+      ".zone": 1,
+      ".net": 1,
+      ".run": 1,
+      ".ad": 1,
+      ".md": 1,
+      ".so": 1,
+      ".computer": 1,
+      ".nl": 1,
+      ".house": 1
+    },
+    "hsts_preloaded_tld_domains": {
+      "count": 14,
+      "total": 100,
+      "pct": 14
+    },
+    "hosting_provider_distribution": {
+      "Cloudflare": 43,
+      "Other / Undisclosed": 13,
+      "GitHub Pages": 12,
+      "Vercel": 12,
+      "Nginx (Self-hosted/VPS)": 8,
+      "AWS CloudFront": 3,
+      "Fly.io": 2,
+      "Netlify": 2,
+      "Apache": 1,
+      "Caddy (Self-hosted)": 1,
+      "Railway": 1,
+      "Google Cloud / Envoy": 1,
+      "Fastly": 1
+    }
+  },
+  "selection_funnel": {
+    "total_hn_hits_scanned": 600,
+    "skipped_no_url_or_invalid": 8,
+    "skipped_excluded_platform_or_shared_paas": 253,
+    "skipped_non_root_article_or_subpath": 91,
+    "skipped_duplicate_apex_domain": 1,
+    "unique_standalone_root_candidates": 247,
+    "candidates_tested": 104,
+    "skipped_unlive_or_blocked_total": 4,
+    "skipped_unlive_breakdown": {
+      "http_4xx": 1,
+      "non_html_content": 1,
+      "network_or_timeout": 2
+    },
+    "final_live_cohort": 100
+  },
+  "transport_and_headers": {
+    "http_redirects_to_https": {
+      "count": 83,
+      "total": 100,
+      "pct": 83
+    },
+    "http_redirect_status_breakdown": {
+      "permanent_https_redirect": 81,
+      "serves_plaintext_http_200": 15,
+      "temporary_https_redirect": 2,
+      "http_status_400": 1,
+      "port_80_unreachable": 1
+    },
+    "hsts_present": {
+      "count": 38,
+      "total": 100,
+      "pct": 38
+    },
+    "hsts_missing": {
+      "count": 62,
+      "total": 100,
+      "pct": 62
+    },
+    "hsts_strong_1yr_plus": {
+      "count": 34,
+      "total": 100,
+      "pct": 34
+    },
+    "hsts_include_subdomains": {
+      "count": 15,
+      "total": 100,
+      "pct": 15
+    },
+    "hsts_preload": {
+      "count": 5,
+      "total": 100,
+      "pct": 5
+    },
+    "hsts_missing_on_non_preloaded_tld": {
+      "count": 53,
+      "total": 100,
+      "pct": 53
+    },
+    "csp_present": {
+      "count": 25,
+      "total": 100,
+      "pct": 25
+    },
+    "csp_missing": {
+      "count": 75,
+      "total": 100,
+      "pct": 75
+    },
+    "csp_report_only_only": {
+      "count": 2,
+      "total": 100,
+      "pct": 2
+    },
+    "csp_with_unsafe_inline_script": {
+      "count": 2,
+      "total_with_csp": 25,
+      "pct_of_csp": 8
+    },
+    "csp_with_unsafe_eval": {
+      "count": 0,
+      "total_with_csp": 25,
+      "pct_of_csp": 0
+    },
+    "x_frame_options_present": {
+      "count": 26,
+      "total": 100,
+      "pct": 26
+    },
+    "csp_frame_ancestors_present": {
+      "count": 24,
+      "total": 100,
+      "pct": 24
+    },
+    "clickjacking_protected": {
+      "count": 33,
+      "total": 100,
+      "pct": 33
+    },
+    "clickjacking_missing": {
+      "count": 67,
+      "total": 100,
+      "pct": 67
+    },
+    "x_content_type_options_nosniff": {
+      "count": 43,
+      "total": 100,
+      "pct": 43
+    },
+    "x_content_type_options_missing": {
+      "count": 57,
+      "total": 100,
+      "pct": 57
+    },
+    "referrer_policy_present": {
+      "count": 39,
+      "total": 100,
+      "pct": 39
+    },
+    "referrer_policy_missing": {
+      "count": 61,
+      "total": 100,
+      "pct": 61
+    },
+    "referrer_policy_values": {
+      "missing": 61,
+      "strict-origin-when-cross-origin": 32,
+      "no-referrer": 7
+    },
+    "permissions_policy_present": {
+      "count": 16,
+      "total": 100,
+      "pct": 16
+    },
+    "security_score_distribution_of_5": {
+      "0": 40,
+      "1": 15,
+      "2": 11,
+      "3": 8,
+      "4": 13,
+      "5": 13
+    },
+    "all_5_security_headers": {
+      "count": 13,
+      "total": 100,
+      "pct": 13
+    },
+    "zero_security_headers": {
+      "count": 40,
+      "total": 100,
+      "pct": 40
+    },
+    "avg_security_score_of_5": 1.78,
+    "by_hosting_provider": {
+      "Cloudflare": {
+        "domains": 43,
+        "hsts_pct": 25.6,
+        "csp_pct": 27.9,
+        "clickjacking_pct": 32.6,
+        "nosniff_pct": 53.5,
+        "referrer_policy_pct": 46.5,
+        "avg_security_score_of_5": 1.86
+      },
+      "Other / Undisclosed": {
+        "domains": 13,
+        "hsts_pct": 46.2,
+        "csp_pct": 46.2,
+        "clickjacking_pct": 61.5,
+        "nosniff_pct": 53.8,
+        "referrer_policy_pct": 53.8,
+        "avg_security_score_of_5": 2.62
+      },
+      "GitHub Pages": {
+        "domains": 12,
+        "hsts_pct": 0,
+        "csp_pct": 0,
+        "clickjacking_pct": 0,
+        "nosniff_pct": 0,
+        "referrer_policy_pct": 0,
+        "avg_security_score_of_5": 0
+      },
+      "Vercel": {
+        "domains": 12,
+        "hsts_pct": 100,
+        "csp_pct": 16.7,
+        "clickjacking_pct": 16.7,
+        "nosniff_pct": 25,
+        "referrer_policy_pct": 25,
+        "avg_security_score_of_5": 1.83
+      },
+      "Nginx (Self-hosted/VPS)": {
+        "domains": 8,
+        "hsts_pct": 37.5,
+        "csp_pct": 12.5,
+        "clickjacking_pct": 25,
+        "nosniff_pct": 37.5,
+        "referrer_policy_pct": 25,
+        "avg_security_score_of_5": 1.38
+      }
+    }
+  },
+  "email_deliverability": {
+    "mx_present": {
+      "count": 72,
+      "total": 100,
+      "pct": 72
+    },
+    "mx_provider_distribution": {
+      "None": 28,
+      "Other / Custom": 20,
+      "Google Workspace": 15,
+      "Cloudflare Email Routing": 14,
+      "Namecheap / PrivateEmail": 9,
+      "Zoho Mail": 4,
+      "Fastmail": 3,
+      "Porkbun": 3,
+      "iCloud Custom Domain": 2,
+      "Proton Mail": 2
+    },
+    "spf_present": {
+      "count": 69,
+      "total": 100,
+      "pct": 69
+    },
+    "spf_missing": {
+      "count": 31,
+      "total": 100,
+      "pct": 31
+    },
+    "spf_multiple_records_permerror": {
+      "count": 0,
+      "total": 100,
+      "pct": 0
+    },
+    "spf_qualifier_breakdown": {
+      "~all": 58,
+      "missing": 31,
+      "-all": 9,
+      "redirect": 1,
+      "?all": 1
+    },
+    "spf_null_reject_v_spf1_all": {
+      "count": 3,
+      "total": 100,
+      "pct": 3
+    },
+    "dmarc_present": {
+      "count": 56,
+      "total": 100,
+      "pct": 56
+    },
+    "dmarc_missing": {
+      "count": 44,
+      "total": 100,
+      "pct": 44
+    },
+    "dmarc_policy_breakdown": {
+      "missing": 44,
+      "none": 33,
+      "quarantine": 13,
+      "reject": 10
+    },
+    "dmarc_monitor_only_p_none": {
+      "count": 33,
+      "total": 100,
+      "pct": 33
+    },
+    "dmarc_enforced_quarantine_or_reject": {
+      "count": 23,
+      "total": 100,
+      "pct": 23
+    },
+    "dmarc_missing_or_unenforced": {
+      "count": 77,
+      "total": 100,
+      "pct": 77
+    },
+    "dmarc_has_rua_reporting": {
+      "count": 30,
+      "total": 100,
+      "pct": 30
+    },
+    "has_both_spf_and_dmarc": {
+      "count": 47,
+      "total": 100,
+      "pct": 47
+    },
+    "email_spoof_protected_spf_plus_enforced_dmarc": {
+      "count": 17,
+      "total": 100,
+      "pct": 17
+    },
+    "among_mx_configured_domains": {
+      "total_with_mx": 72,
+      "spf_present": {
+        "count": 66,
+        "total": 72,
+        "pct": 91.7
+      },
+      "spf_missing": {
+        "count": 6,
+        "total": 72,
+        "pct": 8.3
+      },
+      "dmarc_present": {
+        "count": 48,
+        "total": 72,
+        "pct": 66.7
+      },
+      "dmarc_missing": {
+        "count": 24,
+        "total": 72,
+        "pct": 33.3
+      },
+      "dmarc_p_none": {
+        "count": 32,
+        "total": 72,
+        "pct": 44.4
+      },
+      "dmarc_enforced": {
+        "count": 16,
+        "total": 72,
+        "pct": 22.2
+      },
+      "dmarc_missing_or_unenforced": {
+        "count": 56,
+        "total": 72,
+        "pct": 77.8
+      },
+      "spoof_protected": {
+        "count": 15,
+        "total": 72,
+        "pct": 20.8
+      }
+    },
+    "among_no_mx_domains": {
+      "total_without_mx": 28,
+      "spf_present": {
+        "count": 3,
+        "total": 28,
+        "pct": 10.7
+      },
+      "spf_null_reject": {
+        "count": 2,
+        "total": 28,
+        "pct": 7.1
+      },
+      "dmarc_present": {
+        "count": 8,
+        "total": 28,
+        "pct": 28.6
+      },
+      "dmarc_enforced": {
+        "count": 7,
+        "total": 28,
+        "pct": 25
+      }
+    }
+  },
+  "ai_and_citation_readiness": {
+    "robots_txt_present": {
+      "count": 77,
+      "total": 100,
+      "pct": 77
+    },
+    "robots_txt_missing": {
+      "count": 23,
+      "total": 100,
+      "pct": 23
+    },
+    "robots_txt_soft_404": {
+      "count": 4,
+      "total": 100,
+      "pct": 4
+    },
+    "robots_txt_declares_sitemap": {
+      "count": 58,
+      "total": 100,
+      "pct": 58
+    },
+    "robots_txt_cloudflare_managed": {
+      "count": 3,
+      "total": 100,
+      "pct": 3
+    },
+    "robots_txt_has_content_signal": {
+      "count": 5,
+      "total": 100,
+      "pct": 5
+    },
+    "ai_crawlers": {
+      "GPTBot": {
+        "allowed": {
+          "count": 94,
+          "total": 100,
+          "pct": 94
+        },
+        "blocked": {
+          "count": 6,
+          "total": 100,
+          "pct": 6
+        },
+        "explicitly_blocked": {
+          "count": 6,
+          "total": 100,
+          "pct": 6
+        },
+        "wildcard_blocked": {
+          "count": 0,
+          "total": 100,
+          "pct": 0
+        },
+        "explicitly_allowed": {
+          "count": 9,
+          "total": 100,
+          "pct": 9
+        },
+        "allowed_by_default": {
+          "count": 85,
+          "total": 100,
+          "pct": 85
+        }
+      },
+      "OAI-SearchBot": {
+        "allowed": {
+          "count": 100,
+          "total": 100,
+          "pct": 100
+        },
+        "blocked": {
+          "count": 0,
+          "total": 100,
+          "pct": 0
+        },
+        "explicitly_blocked": {
+          "count": 0,
+          "total": 100,
+          "pct": 0
+        },
+        "wildcard_blocked": {
+          "count": 0,
+          "total": 100,
+          "pct": 0
+        },
+        "explicitly_allowed": {
+          "count": 12,
+          "total": 100,
+          "pct": 12
+        },
+        "allowed_by_default": {
+          "count": 88,
+          "total": 100,
+          "pct": 88
+        }
+      },
+      "ClaudeBot": {
+        "allowed": {
+          "count": 94,
+          "total": 100,
+          "pct": 94
+        },
+        "blocked": {
+          "count": 6,
+          "total": 100,
+          "pct": 6
+        },
+        "explicitly_blocked": {
+          "count": 6,
+          "total": 100,
+          "pct": 6
+        },
+        "wildcard_blocked": {
+          "count": 0,
+          "total": 100,
+          "pct": 0
+        },
+        "explicitly_allowed": {
+          "count": 8,
+          "total": 100,
+          "pct": 8
+        },
+        "allowed_by_default": {
+          "count": 86,
+          "total": 100,
+          "pct": 86
+        }
+      },
+      "PerplexityBot": {
+        "allowed": {
+          "count": 100,
+          "total": 100,
+          "pct": 100
+        },
+        "blocked": {
+          "count": 0,
+          "total": 100,
+          "pct": 0
+        },
+        "explicitly_blocked": {
+          "count": 0,
+          "total": 100,
+          "pct": 0
+        },
+        "wildcard_blocked": {
+          "count": 0,
+          "total": 100,
+          "pct": 0
+        },
+        "explicitly_allowed": {
+          "count": 10,
+          "total": 100,
+          "pct": 10
+        },
+        "allowed_by_default": {
+          "count": 90,
+          "total": 100,
+          "pct": 90
+        }
+      }
+    },
+    "blocks_any_ai_bot": {
+      "count": 6,
+      "total": 100,
+      "pct": 6
+    },
+    "blocks_all_4_ai_bots": {
+      "count": 0,
+      "total": 100,
+      "pct": 0
+    },
+    "explicitly_mentions_any_ai_bot": {
+      "count": 16,
+      "total": 100,
+      "pct": 16
+    },
+    "blocks_training_allows_search": {
+      "count": 6,
+      "total": 100,
+      "pct": 6
+    },
+    "llms_txt_present": {
+      "count": 36,
+      "total": 100,
+      "pct": 36
+    },
+    "llms_txt_soft_404_spa_trap": {
+      "count": 8,
+      "total": 100,
+      "pct": 8
+    },
+    "sitemap_xml_present": {
+      "count": 60,
+      "total": 100,
+      "pct": 60
+    },
+    "sitemap_xml_missing": {
+      "count": 40,
+      "total": 100,
+      "pct": 40
+    },
+    "sitemap_xml_soft_404_spa_trap": {
+      "count": 4,
+      "total": 100,
+      "pct": 4
+    },
+    "has_title": {
+      "count": 100,
+      "total": 100,
+      "pct": 100
+    },
+    "has_meta_description": {
+      "count": 95,
+      "total": 100,
+      "pct": 95
+    },
+    "has_canonical": {
+      "count": 62,
+      "total": 100,
+      "pct": 62
+    },
+    "has_og_title": {
+      "count": 80,
+      "total": 100,
+      "pct": 80
+    },
+    "has_og_description": {
+      "count": 78,
+      "total": 100,
+      "pct": 78
+    },
+    "has_og_image": {
+      "count": 68,
+      "total": 100,
+      "pct": 68
+    },
+    "missing_og_image": {
+      "count": 32,
+      "total": 100,
+      "pct": 32
+    },
+    "has_og_both_title_image": {
+      "count": 67,
+      "total": 100,
+      "pct": 67
+    },
+    "has_twitter_card": {
+      "count": 74,
+      "total": 100,
+      "pct": 74
+    },
+    "accidental_noindex": {
+      "count": 0,
+      "total": 100,
+      "pct": 0
+    },
+    "has_json_ld": {
+      "count": 45,
+      "total": 100,
+      "pct": 45
+    },
+    "missing_json_ld": {
+      "count": 55,
+      "total": 100,
+      "pct": 55
+    },
+    "has_invalid_json_ld": {
+      "count": 0,
+      "total": 100,
+      "pct": 0
+    },
+    "json_ld_types_by_domain_count": {
+      "WebSite": 32,
+      "Organization": 27,
+      "SoftwareApplication": 23,
+      "FAQPage": 13,
+      "WebPage": 10,
+      "WebApplication": 6,
+      "VideoObject": 2,
+      "Person": 2,
+      "VideoGame": 2,
+      "SoftwareSourceCode": 1,
+      "Product": 1,
+      "BreadcrumbList": 1
+    }
+  },
+  "composite_readiness": {
+    "all_5_security_headers_and_enforced_dmarc": {
+      "count": 5,
+      "total": 100,
+      "pct": 5
+    },
+    "passes_basic_launch_checklist": {
+      "count": 10,
+      "total": 100,
+      "pct": 10
+    },
+    "passes_strict_2026_readiness": {
+      "count": 3,
+      "total": 100,
+      "pct": 3
+    }
+  },
+  "notable_cross_tabs": {
+    "plaintext_http_200_by_provider": {
+      "Cloudflare": 12,
+      "GitHub Pages": 2,
+      "Nginx (Self-hosted/VPS)": 1
+    },
+    "cloudflare_plaintext_http_200": {
+      "count": 12,
+      "total_cloudflare": 43,
+      "pct_of_cloudflare": 27.9
+    },
+    "both_hsts_and_csp_missing": {
+      "count": 53,
+      "total": 100,
+      "pct": 53
+    },
+    "dmarc_p_none_without_rua": {
+      "count": 18,
+      "total_p_none": 33,
+      "pct_of_p_none": 54.5
+    },
+    "spf_without_dmarc": {
+      "count": 22,
+      "total": 100,
+      "pct": 22
+    },
+    "dmarc_without_spf": {
+      "count": 9,
+      "total": 100,
+      "pct": 9
+    },
+    "neither_spf_nor_dmarc": {
+      "count": 22,
+      "total": 100,
+      "pct": 22
+    },
+    "google_workspace_dmarc_enforced": {
+      "count": 2,
+      "total_google_workspace": 15,
+      "pct_of_google_workspace": 13.3
+    },
+    "cloudflare_email_routing_dmarc_enforced": {
+      "count": 4,
+      "total_cloudflare_email_routing": 14,
+      "pct_of_cloudflare_email_routing": 28.6
+    },
+    "llms_txt_sites_without_enforced_dmarc": {
+      "count": 29,
+      "total_llms_txt": 36,
+      "pct_of_llms_txt": 80.6
+    },
+    "llms_txt_sites_without_csp": {
+      "count": 27,
+      "total_llms_txt": 36,
+      "pct_of_llms_txt": 75
+    },
+    "llms_txt_sites_with_zero_security_headers": {
+      "count": 11,
+      "total_llms_txt": 36,
+      "pct_of_llms_txt": 30.6
+    },
+    "any_spa_soft_404_on_discovery_files": {
+      "count": 8,
+      "total": 100,
+      "pct": 8
+    },
+    "ai_bot_blocks_cloudflare_managed_vs_manual": {
+      "cloudflare_managed": 3,
+      "manual_robots_txt": 3
+    }
+  }
+}
