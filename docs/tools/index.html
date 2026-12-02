@@ -24,7 +24,7 @@
       <a href="../vibe-security-2026/index.html">2026 Studies</a>
       <a href="../compare/index.html">Comparisons</a>
       <a href="../index.html">228 Benchmarks</a>
-      <a class="btn btn-pri btn-sm" href="https://api.shipbastion.com/go/gumroad/launch-stack" target="_blank" rel="noopener">Complete Suite: $5 (was $29)</a>
+      <a class="btn btn-pri btn-sm" href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Complete Suite: $5 (was $29)</a>
     </nav>
   </div></header>
   <section class="hero">
@@ -51,7 +51,7 @@
         <div id="qsOut" class="res-box"></div>
       </div>
       <div class="hero-acts">
-        <a class="btn btn-pri btn-sm" href="https://api.shipbastion.com/go/gumroad/launch-stack" target="_blank" rel="noopener">Complete 3-App Suite — $5 Once (was $29) &rarr;</a>
+        <a class="btn btn-pri btn-sm" href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Complete 3-App Suite — $5 Once (was $29) &rarr;</a>
         <a class="btn btn-sm" href="../vibe-security-2026/index.html">Read 2026 Empirical Studies</a>
       </div>
     </div>
@@ -238,8 +238,8 @@
     var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
     if(!a)return;
     var h=a.getAttribute("href")||"";
-    if(h.indexOf("/go/gumroad")!==-1||h.indexOf("/checkout/")!==-1)W.opTrack("paywall");
-    else if(h.indexOf("appwrite.network")!==-1&&h.indexOf("/assets/cover")===-1)W.opTrack("outbound");
+    if(h.indexOf("#pricing")!==-1||h.indexOf("/checkout/")!==-1)W.opTrack("paywall");
+    else if(h.indexOf("shipbastion.com")!==-1&&h.indexOf("/assets/cover")===-1)W.opTrack("outbound");
   });
   tx("pageview");
 })();
@@ -297,17 +297,17 @@
             '<div style="padding:10px;border:1px solid var(--bd);border-radius:8px;background:#fff">' +
               '<div style="display:flex;justify-content:space-between;align-items:center"><strong>VibeShield Security</strong><span class="pill ' + pillCls(v.score) + '">' + esc(v.score != null ? v.score : "-") + '/100</span></div>' +
               '<div style="font-size:12px;color:var(--mut);margin:5px 0">Observatory: ' + esc(v.observatory || "-") + ' &middot; Issues: ' + esc(v.issues != null ? v.issues : 0) + '</div>' +
-              '<a href="' + esc(v.checkoutUrl || "https://api.shipbastion.com/go/gumroad/vibeshield") + '" target="_blank" rel="noopener" style="font-size:12px;font-weight:700">Fix Security ($2) &rarr;</a>' +
+              '<a href="' + esc(v.checkoutUrl || "https://shipbastion.com/#pricing") + '" target="_blank" rel="noopener" style="font-size:12px;font-weight:700">Fix Security ($2) &rarr;</a>' +
             '</div>' +
             '<div style="padding:10px;border:1px solid var(--bd);border-radius:8px;background:#fff">' +
               '<div style="display:flex;justify-content:space-between;align-items:center"><strong>InboxShield Email</strong><span class="pill ' + pillCls(ib.score) + '">' + esc(ib.score != null ? ib.score : "-") + '/100</span></div>' +
               '<div style="font-size:12px;color:var(--mut);margin:5px 0">SPF: ' + esc(ib.spfLookups != null ? ib.spfLookups : "-") + '/10 &middot; DMARC: ' + esc(ib.dmarcPolicy || "none") + '</div>' +
-              '<a href="' + esc(ib.checkoutUrl || "https://api.shipbastion.com/go/gumroad/inboxshield") + '" target="_blank" rel="noopener" style="font-size:12px;font-weight:700">Fix Email DNS ($2) &rarr;</a>' +
+              '<a href="' + esc(ib.checkoutUrl || "https://inbox.shipbastion.com/#pricing") + '" target="_blank" rel="noopener" style="font-size:12px;font-weight:700">Fix Email DNS ($2) &rarr;</a>' +
             '</div>' +
             '<div style="padding:10px;border:1px solid var(--bd);border-radius:8px;background:#fff">' +
               '<div style="display:flex;justify-content:space-between;align-items:center"><strong>CiteReady AI Search</strong><span class="pill ' + pillCls(cr.score) + '">' + esc(cr.score != null ? cr.score : "-") + '/100</span></div>' +
               '<div style="font-size:12px;color:var(--mut);margin:5px 0">Entity: ' + esc(cr.entityScore != null ? cr.entityScore : 0) + '/100 &middot; /llms.txt: ' + (cr.llmsTxt ? "Yes" : "Missing") + '</div>' +
-              '<a href="' + esc(cr.checkoutUrl || "https://api.shipbastion.com/go/gumroad/citeready") + '" target="_blank" rel="noopener" style="font-size:12px;font-weight:700">Fix AI Search ($2) &rarr;</a>' +
+              '<a href="' + esc(cr.checkoutUrl || "https://cite.shipbastion.com/#pricing") + '" target="_blank" rel="noopener" style="font-size:12px;font-weight:700">Fix AI Search ($2) &rarr;</a>' +
             '</div>' +
           '</div>' +
           '<div style="margin-top:10px;padding:10px;border:1px solid var(--bd);border-radius:8px;background:#fff">' +

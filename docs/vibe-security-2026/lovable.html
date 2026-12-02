@@ -30,7 +30,7 @@
       <a href="../compare/index.html">Honest Comparisons</a>
       <a href="https://shipbastion.com" target="_blank" rel="noopener">VibeShield v7.0</a>
       <a href="https://brand.shipbastion.com" target="_blank" rel="noopener">BrandShield (Free)</a>
-      <a class="btn btn-pri btn-sm" href="https://api.shipbastion.com/go/gumroad/vibeshield" target="_blank" rel="noopener">Launch Special: $2 (was $9)</a>
+      <a class="btn btn-pri btn-sm" href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Launch Special: $2 (was $9)</a>
     </nav>
   </div></header>
 
@@ -53,7 +53,7 @@
       </div>
       <div class="hero-acts">
         <a class="btn btn-pri btn-sm" href="https://shipbastion.com" target="_blank" rel="noopener">Open Full VibeShield v7.0 &rarr;</a>
-        <a class="btn btn-dark btn-sm" href="https://api.shipbastion.com/go/gumroad/vibeshield" target="_blank" rel="noopener">Launch Special: Unlock Fixes $2 (was $9)</a>
+        <a class="btn btn-dark btn-sm" href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Launch Special: Unlock Fixes $2 (was $9)</a>
         <a class="btn btn-sm" href="https://zcoldwater.github.io/vibe-security-checklist/" target="_blank" rel="noopener">Interactive MIT Checklist</a>
       </div>
     </div>
@@ -94,8 +94,8 @@ CREATE POLICY &quot;Users update own profile&quot;
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;min-width:250px">
         <a class="btn btn-pri" href="https://shipbastion.com" target="_blank" rel="noopener">Run Free 6-Phase Scan &rarr;</a>
-        <a class="btn btn-dark" href="https://api.shipbastion.com/go/gumroad/vibeshield" target="_blank" rel="noopener">Unlock VibeShield — $2 (was $9)</a>
-        <a class="btn" href="https://api.shipbastion.com/go/gumroad/launch-stack" target="_blank" rel="noopener">Complete 3-App Suite — $5 (was $29)</a>
+        <a class="btn btn-dark" href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Unlock VibeShield — $2 (was $9)</a>
+        <a class="btn" href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Complete 3-App Suite — $5 (was $29)</a>
       </div>
     </div>
 
@@ -164,8 +164,8 @@ CREATE POLICY &quot;Users update own profile&quot;
     var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
     if(!a)return;
     var h=a.getAttribute("href")||"";
-    if(h.indexOf("/go/gumroad")!==-1||h.indexOf("/checkout/")!==-1)W.opTrack("paywall");
-    else if(h.indexOf("appwrite.network")!==-1&&h.indexOf("/assets/cover")===-1)W.opTrack("outbound");
+    if(h.indexOf("#pricing")!==-1||h.indexOf("/checkout/")!==-1)W.opTrack("paywall");
+    else if(h.indexOf("shipbastion.com")!==-1&&h.indexOf("/assets/cover")===-1)W.opTrack("outbound");
   });
   tx("pageview");
 })();

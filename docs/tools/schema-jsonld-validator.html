@@ -32,7 +32,7 @@
       <a href="../vibe-security-2026/index.html">2026 Studies</a>
       <a href="../compare/index.html">Comparisons</a>
       <a href="../index.html">228 Benchmarks</a>
-      <a class="btn btn-pri btn-sm" href="https://api.shipbastion.com/go/gumroad/launch-stack" target="_blank" rel="noopener">Complete Suite: $5 (was $29)</a>
+      <a class="btn btn-pri btn-sm" href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Complete Suite: $5 (was $29)</a>
     </nav>
   </div></header>
   <section class="hero">
@@ -58,7 +58,7 @@
       </div>
       <div class="hero-acts">
         <a class="btn btn-pri btn-sm" href="https://cite.shipbastion.com/schema-builder" target="_blank" rel="noopener">Open Live Schema @graph Builder &rarr;</a>
-        <a class="btn btn-dark btn-sm" href="https://api.shipbastion.com/go/gumroad/citeready" target="_blank" rel="noopener">Unlock Exact Fixes — $2 Launch Special (was $12)</a>
+        <a class="btn btn-dark btn-sm" href="https://cite.shipbastion.com/#pricing" target="_blank" rel="noopener">Unlock Exact Fixes — $2 Launch Special (was $12)</a>
       </div>
     </div>
   </section>
@@ -106,8 +106,8 @@
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;min-width:250px">
         <a class="btn btn-pri" href="https://cite.shipbastion.com/schema-builder" target="_blank" rel="noopener">Open Live Schema @graph Builder &rarr;</a>
-        <a class="btn btn-dark" href="https://api.shipbastion.com/go/gumroad/citeready" target="_blank" rel="noopener">Unlock Single Tool — $2 Launch Special (was $12)</a>
-        <a class="btn" href="https://api.shipbastion.com/go/gumroad/launch-stack" target="_blank" rel="noopener">Complete 3-App Suite — $5 (was $29)</a>
+        <a class="btn btn-dark" href="https://cite.shipbastion.com/#pricing" target="_blank" rel="noopener">Unlock Single Tool — $2 Launch Special (was $12)</a>
+        <a class="btn" href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Complete 3-App Suite — $5 (was $29)</a>
       </div>
     </div>
 
@@ -244,8 +244,8 @@
     var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
     if(!a)return;
     var h=a.getAttribute("href")||"";
-    if(h.indexOf("/go/gumroad")!==-1||h.indexOf("/checkout/")!==-1)W.opTrack("paywall");
-    else if(h.indexOf("appwrite.network")!==-1&&h.indexOf("/assets/cover")===-1)W.opTrack("outbound");
+    if(h.indexOf("#pricing")!==-1||h.indexOf("/checkout/")!==-1)W.opTrack("paywall");
+    else if(h.indexOf("shipbastion.com")!==-1&&h.indexOf("/assets/cover")===-1)W.opTrack("outbound");
   });
   tx("pageview");
 })();
@@ -253,7 +253,7 @@
   <script>
 (function () {
   var MODE = "cite";
-  var GUM = "https://api.shipbastion.com/go/gumroad/citeready";
+  var GUM = "https://cite.shipbastion.com/#pricing";
   var PRICE = "$2 Launch Special (was $12)";
   var SHOW_BADGE = true;
   var form = document.getElementById("toolForm");

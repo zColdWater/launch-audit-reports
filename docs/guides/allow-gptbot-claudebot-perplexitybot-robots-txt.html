@@ -32,7 +32,7 @@
       <a href="https://inbox.shipbastion.com/spf-flattener" target="_blank" rel="noopener">SPF Flattener</a>
       <a href="https://cite.shipbastion.com/generator" target="_blank" rel="noopener">llms.txt Generator</a>
       <a href="https://brand.shipbastion.com" target="_blank" rel="noopener">BrandShield (Free)</a>
-      <a class="btn btn-cta" href="https://api.shipbastion.com/go/gumroad/vibeshield" target="_blank" rel="noopener">Launch Special: $2 &rarr;</a>
+      <a class="btn btn-cta" href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Launch Special: $2 &rarr;</a>
     </nav>
   </div></header>
   <main class="wrap">
@@ -123,9 +123,9 @@ Allow: /</code></pre>
             '</div>'+
             '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">'+
               '<a class="btn btn-cta" href="'+e(suiteUrl)+'" target="_blank" rel="noopener">Unlock All 3 Fixes for '+e(d.domain||v)+' — $5 Suite Special (was $29) &rarr;</a>'+
-              '<a class="btn" href="'+e(vb.checkoutUrl||"https://api.shipbastion.com/go/gumroad/vibeshield")+'" target="_blank" rel="noopener">Security $2</a>'+
-              '<a class="btn" href="'+e(ib.checkoutUrl||"https://api.shipbastion.com/go/gumroad/inboxshield")+'" target="_blank" rel="noopener">Email $2</a>'+
-              '<a class="btn" href="'+e(cr.checkoutUrl||"https://api.shipbastion.com/go/gumroad/citeready")+'" target="_blank" rel="noopener">AI Search $2</a>'+
+              '<a class="btn" href="'+e(vb.checkoutUrl||"https://shipbastion.com/#pricing")+'" target="_blank" rel="noopener">Security $2</a>'+
+              '<a class="btn" href="'+e(ib.checkoutUrl||"https://inbox.shipbastion.com/#pricing")+'" target="_blank" rel="noopener">Email $2</a>'+
+              '<a class="btn" href="'+e(cr.checkoutUrl||"https://cite.shipbastion.com/#pricing")+'" target="_blank" rel="noopener">AI Search $2</a>'+
             '</div>';
         }catch(err){
           o.innerHTML='<span class="pill warn">Notice</span> <a href="https://shipbastion.com/?url='+encodeURIComponent("https://"+v)+'" target="_blank" rel="noopener">Open VibeShield directly &rarr;</a>';
@@ -144,9 +144,9 @@ Allow: /</code></pre>
       <p class="mut" style="margin:6px 0 0;font-size:.93rem">CiteReady v6.0 Web Pro ($2 Launch Special, was $12 one-time, zero install) unlocks unmasked 5-platform fix wizards (Next.js, WordPress, Webflow/Shopify, Cloudflare, Cursor/Lovable), full Schema.org Entity Graph &amp; /llms.txt code, 50-URL browser batch CSV export, and printable A4 PDF reports. 14-day refund guarantee.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;min-width:260px">
-      <a class="btn btn-cta" href="https://api.shipbastion.com/go/gumroad/citeready" target="_blank" rel="noopener">Unlock CiteReady — $2 (was $12) →</a>
+      <a class="btn btn-cta" href="https://cite.shipbastion.com/#pricing" target="_blank" rel="noopener">Unlock CiteReady — $2 (was $12) →</a>
       <a class="btn" href="https://api.shipbastion.com/checkout/citeready" target="_blank" rel="noopener">Direct Multi-Chain Checkout &rarr;</a>
-      <a class="btn" style="border-color:var(--acc);color:var(--acc)" href="https://api.shipbastion.com/go/gumroad/launch-stack" target="_blank" rel="noopener">Complete 3-App Suite: $5 Once (was $29) &rarr;</a>
+      <a class="btn" style="border-color:var(--acc);color:var(--acc)" href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Complete 3-App Suite: $5 Once (was $29) &rarr;</a>
     </div>
   </div>
 
@@ -169,7 +169,7 @@ Allow: /</code></pre>
       <a href="https://brand.shipbastion.com" target="_blank" rel="noopener">BrandShield (100% Free)</a> &middot;
       <a href="https://cite.shipbastion.com" target="_blank" rel="noopener">CiteReady ($2 Launch Special)</a> &middot;
       <a href="https://inbox.shipbastion.com" target="_blank" rel="noopener">InboxShield ($2 Launch Special)</a> &middot;
-      <a href="https://api.shipbastion.com/go/gumroad/launch-stack" target="_blank" rel="noopener">Complete Suite ($5, was $29)</a> &middot;
+      <a href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Complete Suite ($5, was $29)</a> &middot;
       <a href="https://api.shipbastion.com/support" target="_blank" rel="noopener">Support</a> &middot;
       <a href="../llms.txt">llms.txt</a>
     </p>
@@ -196,8 +196,8 @@ Allow: /</code></pre>
     var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
     if(!a)return;
     var h=a.getAttribute("href")||"";
-    if(h.indexOf("/go/gumroad")!==-1||h.indexOf("/checkout/")!==-1)W.opTrack("paywall");
-    else if(h.indexOf("appwrite.network")!==-1&&h.indexOf("/assets/cover")===-1)W.opTrack("outbound");
+    if(h.indexOf("#pricing")!==-1||h.indexOf("/checkout/")!==-1)W.opTrack("paywall");
+    else if(h.indexOf("shipbastion.com")!==-1&&h.indexOf("/assets/cover")===-1)W.opTrack("outbound");
   });
   tx("pageview");
 })();

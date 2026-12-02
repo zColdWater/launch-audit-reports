@@ -32,7 +32,7 @@
       <a href="../vibe-security-2026/index.html">2026 Studies</a>
       <a href="../compare/index.html">Comparisons</a>
       <a href="../index.html">228 Benchmarks</a>
-      <a class="btn btn-pri btn-sm" href="https://api.shipbastion.com/go/gumroad/launch-stack" target="_blank" rel="noopener">Complete Suite: $5 (was $29)</a>
+      <a class="btn btn-pri btn-sm" href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Complete Suite: $5 (was $29)</a>
     </nav>
   </div></header>
   <section class="hero">
@@ -58,7 +58,7 @@
       </div>
       <div class="hero-acts">
         <a class="btn btn-pri btn-sm" href="https://brand.shipbastion.com/typos" target="_blank" rel="noopener">Open Full 28-Variant Typo Shield (100% Free) &rarr;</a>
-        <a class="btn btn-dark btn-sm" href="https://api.shipbastion.com/go/gumroad/launch-stack" target="_blank" rel="noopener">Complete 3-App Launch Suite — $5 Once (was $29)</a>
+        <a class="btn btn-dark btn-sm" href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Complete 3-App Launch Suite — $5 Once (was $29)</a>
       </div>
     </div>
   </section>
@@ -78,7 +78,7 @@ curl -fsSL https://brand.shipbastion.com/cli.sh | sh -s -- YourBrand
 _dmarc.yourdomain.com  TXT  &quot;v=DMARC1; p=reject; sp=reject; pct=100; rua=mailto:dmarc@yourdomain.com;&quot;
 
 # 3. Audit your primary domain&#39;s SPF/DKIM/DMARC &amp; MTA-STS in 2 seconds
-curl -fsSL https://inbox.shipbastion.com/cli.sh | sh -s -- yourdomain.com</pre>
+curl -fsSL https://api.shipbastion.com/cli.sh | sh -s -- yourdomain.com</pre>
     </div>
 
     <h2>Frequently Asked Questions</h2>
@@ -91,8 +91,8 @@ curl -fsSL https://inbox.shipbastion.com/cli.sh | sh -s -- yourdomain.com</pre>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;min-width:250px">
         <a class="btn btn-pri" href="https://brand.shipbastion.com/typos" target="_blank" rel="noopener">Open Full 28-Variant Typo Shield (100% Free) &rarr;</a>
-        <a class="btn btn-dark" href="https://api.shipbastion.com/go/gumroad/inboxshield" target="_blank" rel="noopener">Unlock Single Tool — 100% Free Forever</a>
-        <a class="btn" href="https://api.shipbastion.com/go/gumroad/launch-stack" target="_blank" rel="noopener">Complete 3-App Suite — $5 (was $29)</a>
+        <a class="btn btn-dark" href="https://inbox.shipbastion.com/#pricing" target="_blank" rel="noopener">Unlock Single Tool — 100% Free Forever</a>
+        <a class="btn" href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Complete 3-App Suite — $5 (was $29)</a>
       </div>
     </div>
 
@@ -229,8 +229,8 @@ curl -fsSL https://inbox.shipbastion.com/cli.sh | sh -s -- yourdomain.com</pre>
     var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
     if(!a)return;
     var h=a.getAttribute("href")||"";
-    if(h.indexOf("/go/gumroad")!==-1||h.indexOf("/checkout/")!==-1)W.opTrack("paywall");
-    else if(h.indexOf("appwrite.network")!==-1&&h.indexOf("/assets/cover")===-1)W.opTrack("outbound");
+    if(h.indexOf("#pricing")!==-1||h.indexOf("/checkout/")!==-1)W.opTrack("paywall");
+    else if(h.indexOf("shipbastion.com")!==-1&&h.indexOf("/assets/cover")===-1)W.opTrack("outbound");
   });
   tx("pageview");
 })();
@@ -238,7 +238,7 @@ curl -fsSL https://inbox.shipbastion.com/cli.sh | sh -s -- yourdomain.com</pre>
   <script>
 (function () {
   var MODE = "typos";
-  var GUM = "https://api.shipbastion.com/go/gumroad/inboxshield";
+  var GUM = "https://inbox.shipbastion.com/#pricing";
   var PRICE = "100% Free Forever";
   var SHOW_BADGE = false;
   var form = document.getElementById("toolForm");

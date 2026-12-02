@@ -32,7 +32,7 @@
       <a href="../vibe-security-2026/index.html">2026 Studies</a>
       <a href="../compare/index.html">Comparisons</a>
       <a href="../index.html">228 Benchmarks</a>
-      <a class="btn btn-pri btn-sm" href="https://api.shipbastion.com/go/gumroad/launch-stack" target="_blank" rel="noopener">Complete Suite: $5 (was $29)</a>
+      <a class="btn btn-pri btn-sm" href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Complete Suite: $5 (was $29)</a>
     </nav>
   </div></header>
   <section class="hero">
@@ -51,14 +51,14 @@
           <button type="button" class="chip mono t-chip" data-v="cal.com">cal.com</button><button type="button" class="chip mono t-chip" data-v="linear.app">linear.app</button><button type="button" class="chip mono t-chip" data-v="posthog.com">posthog.com</button>
         </div>
         <div style="margin-top:11px;padding:9px 12px;border-radius:8px;background:#0f172a;color:#e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace">
-          <span><span style="color:#5eead4;font-weight:700">Zero-install CLI:</span> <code id="toolCliCmd">curl -fsSL https://inbox.shipbastion.com/cli.sh | sh -s -- yourdomain.com</code></span>
+          <span><span style="color:#5eead4;font-weight:700">Zero-install CLI:</span> <code id="toolCliCmd">curl -fsSL https://api.shipbastion.com/cli.sh | sh -s -- yourdomain.com</code></span>
           <button type="button" class="btn btn-sm" id="toolCliCopy" style="background:#1e293b;color:#f8fafc;border-color:#334155">Copy CLI</button>
         </div>
         <div id="toolOut" class="res-box"></div>
       </div>
       <div class="hero-acts">
         <a class="btn btn-pri btn-sm" href="https://inbox.shipbastion.com/" target="_blank" rel="noopener">Open Full InboxShield v7.0 &rarr;</a>
-        <a class="btn btn-dark btn-sm" href="https://api.shipbastion.com/go/gumroad/inboxshield" target="_blank" rel="noopener">Unlock Exact Fixes — $2 Launch Special (was $9)</a>
+        <a class="btn btn-dark btn-sm" href="https://inbox.shipbastion.com/#pricing" target="_blank" rel="noopener">Unlock Exact Fixes — $2 Launch Special (was $9)</a>
       </div>
     </div>
   </section>
@@ -91,8 +91,8 @@ _dmarc  TXT  &quot;v=DMARC1; p=quarantine; rua=mailto:dmarc@yourdomain.com;&quot
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;min-width:250px">
         <a class="btn btn-pri" href="https://inbox.shipbastion.com/" target="_blank" rel="noopener">Open Full InboxShield v7.0 &rarr;</a>
-        <a class="btn btn-dark" href="https://api.shipbastion.com/go/gumroad/inboxshield" target="_blank" rel="noopener">Unlock Single Tool — $2 Launch Special (was $9)</a>
-        <a class="btn" href="https://api.shipbastion.com/go/gumroad/launch-stack" target="_blank" rel="noopener">Complete 3-App Suite — $5 (was $29)</a>
+        <a class="btn btn-dark" href="https://inbox.shipbastion.com/#pricing" target="_blank" rel="noopener">Unlock Single Tool — $2 Launch Special (was $9)</a>
+        <a class="btn" href="https://shipbastion.com/#pricing" target="_blank" rel="noopener">Complete 3-App Suite — $5 (was $29)</a>
       </div>
     </div>
 
@@ -229,8 +229,8 @@ _dmarc  TXT  &quot;v=DMARC1; p=quarantine; rua=mailto:dmarc@yourdomain.com;&quot
     var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
     if(!a)return;
     var h=a.getAttribute("href")||"";
-    if(h.indexOf("/go/gumroad")!==-1||h.indexOf("/checkout/")!==-1)W.opTrack("paywall");
-    else if(h.indexOf("appwrite.network")!==-1&&h.indexOf("/assets/cover")===-1)W.opTrack("outbound");
+    if(h.indexOf("#pricing")!==-1||h.indexOf("/checkout/")!==-1)W.opTrack("paywall");
+    else if(h.indexOf("shipbastion.com")!==-1&&h.indexOf("/assets/cover")===-1)W.opTrack("outbound");
   });
   tx("pageview");
 })();
@@ -238,7 +238,7 @@ _dmarc  TXT  &quot;v=DMARC1; p=quarantine; rua=mailto:dmarc@yourdomain.com;&quot
   <script>
 (function () {
   var MODE = "inbox";
-  var GUM = "https://api.shipbastion.com/go/gumroad/inboxshield";
+  var GUM = "https://inbox.shipbastion.com/#pricing";
   var PRICE = "$2 Launch Special (was $9)";
   var SHOW_BADGE = false;
   var form = document.getElementById("toolForm");
