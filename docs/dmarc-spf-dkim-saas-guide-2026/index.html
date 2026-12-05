@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Moving SaaS Email from DMARC p=none to p=reject Without Breaking Resend, Postmark, or Google Workspace</title>
+  <meta name="description" content="Zero-downtime 2026 engineering playbook for upgrading SaaS email authentication from DMARC p=none to p=reject across Google Workspace, Resend, and Postmark — exact DNS records, SPF 10-lookup budgets, alignment rules, dig verification scripts, and CI drift checks." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://zcoldwater.github.io/launch-audit-reports/dmarc-spf-dkim-saas-guide-2026/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Moving SaaS Email from DMARC p=none to p=reject Without Breaking Resend, Postmark, or Google Workspace" />
+  <meta property="og:description" content="Exact DNS records, 4-stage rollout plan, SPF 10-lookup cost table, dig audit script, and CI/CD drift monitoring for SaaS email deliverability." />
+  <meta property="og:url" content="https://zcoldwater.github.io/launch-audit-reports/dmarc-spf-dkim-saas-guide-2026/" />
+  <meta property="og:image" content="https://brand.shipbastion.com/assets/og-benchmark-top60-email-2026.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://brand.shipbastion.com/assets/og-benchmark-top60-email-2026.png" />
+  <link rel="stylesheet" href="../compare/compare.css" />
+  <style>
+    pre.code{background:#0f172a;color:#e2e8f0;border:1px solid #1e293b;border-radius:10px;padding:16px;overflow-x:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:12px 0 0}
+    pre.code code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+    .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 26px}
+    @media(max-width:760px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+    .stat-box{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px;box-shadow:var(--sh-sm)}
+    .stat-num{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+    .stat-lbl{font-size:12.5px;color:var(--mut);margin-top:5px;font-weight:600}
+    .toc{background:var(--bg-sub);border:1px solid var(--bd);border-radius:12px;padding:16px 20px;margin:18px 0 26px}
+    .toc ol{margin:8px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 20px;font-size:13.5px}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Launch Audit Reports", "item": "https://zcoldwater.github.io/launch-audit-reports/"},
+          {"@type": "ListItem", "position": 2, "name": "DMARC p=none to p=reject SaaS Guide (2026)", "item": "https://zcoldwater.github.io/launch-audit-reports/dmarc-spf-dkim-saas-guide-2026/"}
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Moving SaaS Email from DMARC p=none to p=reject Without Breaking Resend, Postmark, or Google Workspace",
+        "description": "Step-by-step DNS and deliverability engineering guide for enforcing DMARC p=reject across Google Workspace, Resend, and Postmark without dropping OTPs, receipts, or team mail.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "author": {"@type": "Organization", "name": "ShipBastion Engineering"},
+        "publisher": {"@type": "Organization", "name": "ShipBastion", "url": "https://shipbastion.com"},
+        "mainEntityOfPage": "https://zcoldwater.github.io/launch-audit-reports/dmarc-spf-dkim-saas-guide-2026/",
+        "proficiencyLevel": "Intermediate"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do BOTH SPF and DKIM have to align for DMARC p=reject to pass?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Under RFC 7489, DMARC passes if EITHER SPF passes with Return-Path alignment OR DKIM passes with signing-domain (d=) alignment. However, best practice is configuring both cleanly: DKIM survives automated email forwarding where SPF breaks, while aligned SPF protects messages whose bodies are mutated in transit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I add include:amazonses.com or include:spf.mtasv.net to my apex domain SPF record for Resend or Postmark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No in almost all setups. Resend uses a dedicated send.<domain> Return-Path subdomain (where SPF is evaluated against send.<domain>, not your apex), and Postmark recommends pointing a custom Return-Path CNAME (e.g. pm-bounces.yourdomain.com -> pm.mtasv.net). Keeping both off your apex SPF preserves your RFC 7208 10-DNS-lookup budget for Google Workspace or Microsoft 365."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did Google Workspace emails start failing when we switched to DMARC p=reject?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "New Google Workspace tenants ship with custom-domain DKIM disabled by default, signing messages with gappssmtp.com instead of your domain. Because gappssmtp.com does not align with your From domain, forwarded Google Workspace mail fails both SPF and DKIM alignment under p=reject. Enable 2048-bit DKIM in Google Admin -> Apps -> Google Workspace -> Gmail -> Authenticate email before moving past p=none."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if my SPF record exceeds 10 DNS lookups?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RFC 7208 hard-caps SPF evaluation at 10 DNS-querying mechanisms (include, a, mx, ptr, exists, redirect) across the entire recursive chain. Crossing 11 lookups causes receivers like Gmail and Microsoft 365 to return SPF PermError, breaking SPF evaluation for every sender listed in that record. Isolate transactional and marketing providers on subdomains (e.g. mail.yourdomain.com) instead of stacking includes at the apex."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I use relaxed (adkim=r; aspf=r) or strict (adkim=s; aspf=s) alignment for a SaaS domain?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use relaxed alignment (adkim=r; aspf=r, which is also the default) for almost all SaaS domains. Relaxed alignment allows subdomains such as send.yourdomain.com, pm-bounces.yourdomain.com, or mail.yourdomain.com to align with Header From addresses on yourdomain.com. Strict alignment (aspf=s) breaks Resend's send.* and Postmark's pm-bounces.* Return-Path alignment whenever Header From uses the apex domain."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I prevent someone from accidentally breaking SPF or DMARC DNS records later?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Add a scheduled or deploy-triggered GitHub Actions workflow using zColdWater/shipbastion-action@v1, connect https://api.shipbastion.com/mcp from Cursor or Claude Code, or run an instant free DNS audit at https://shipbastion.com."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="top"><div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="mark">SB</span><span>ShipBastion Engineering Guides</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html">Benchmark Hub</a>
+      <a href="../vibe-coding-security-checklist-2026/">Vibe Security</a>
+      <a href="../llms-txt-and-ai-crawler-guide-2026/">llms.txt &amp; AI Bots</a>
+      <a href="../indie-launch-benchmark-2026/">Show HN Study (N=100)</a>
+      <a href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">GitHub Action</a>
+      <a class="btn btn-pri btn-sm" href="https://shipbastion.com" target="_blank" rel="noopener">Free Live Audit &rarr;</a>
+    </nav>
+  </div></header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">Launch Audit Reports</a> / 2026 Pillar Reference Guide</div>
+      <span class="eyebrow">Email Auth &amp; DNS Engineering &middot; Updated December 2026</span>
+      <h1>Moving SaaS Email from DMARC <code>p=none</code> to <code>p=reject</code> Without Breaking Resend, Postmark, or Google Workspace</h1>
+      <p class="lead">
+        Leaving DMARC at <code>p=none</code> allows anyone on the internet to spoof password resets and invoices from your domain — yet jumping straight to <code>p=reject</code> without checking alignment breaks live auth emails. Here is the exact multi-provider DNS architecture, SPF lookup budget, 4-stage rollout, and <code>dig</code> verification script.
+      </p>
+      <div class="hero-acts">
+        <a class="btn btn-pri" href="https://shipbastion.com" target="_blank" rel="noopener">Audit Your Domain's SPF/DKIM/DMARC Free &rarr;</a>
+        <a class="btn btn-dark" href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">Add GitHub Action (@v1)</a>
+        <a class="btn" href="#dig-verify">Jump to dig Verification Script</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <article>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--bad-fg)">77%</div>
+          <div class="stat-lbl">Show HN Apps Missing Enforced DMARC (N=100)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--warn-fg)">17%</div>
+          <div class="stat-lbl">Pair SPF With Enforced DMARC (<code>quarantine</code>/<code>reject</code>)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--brand)">10</div>
+          <div class="stat-lbl">RFC 7208 Hard SPF Recursive DNS Lookup Cap</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--ok-fg)">1 of 2</div>
+          <div class="stat-lbl">Aligned Pass Required (DKIM or SPF) for DMARC Pass</div>
+        </div>
+      </div>
+
+      <div class="scope-box">
+        <strong>The Core Mental Model:</strong> DMARC does <em>not</em> just check whether SPF or DKIM passed — it checks whether the domain authenticated by SPF (<code>RFC 5321 Return-Path</code>) or DKIM (<code>d=</code> signature tag) <strong>aligns with the human-visible <code>Header From</code> domain</strong>. Under relaxed alignment (<code>adkim=r; aspf=r</code>), subdomains like <code>send.yourdomain.com</code> align with <code>yourdomain.com</code>.
+      </div>
+
+      <nav class="toc" aria-label="Table of Contents">
+        <strong>In this playbook:</strong>
+        <ol>
+          <li><a href="#provider-matrix">Resend, Postmark &amp; Google Workspace DNS Architecture</a></li>
+          <li><a href="#spf-budget">SPF 10-Lookup Budget &amp; Preventing <code>PermError</code></a></li>
+          <li><a href="#rollout">Safe 4-Stage Rollout From <code>p=none</code> to <code>p=reject</code></a></li>
+          <li><a href="#non-sending">Locking Down Parked &amp; Non-Sending Domains</a></li>
+          <li><a href="#dig-verify">Exact <code>dig</code> Verification Script</a></li>
+          <li><a href="#automation">Catching DNS Drift With GitHub Actions &amp; MCP</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="provider-matrix">1. Clean Multi-Provider DNS Architecture (Google Workspace + Resend + Postmark)</h2>
+      <div class="prose">
+        <p>
+          Most modern SaaS teams send from <strong>two or three distinct systems</strong>: founder/team inbox mail on Google Workspace, auth/transactional mail on Resend or Postmark, and occasional billing or support mail (Stripe, Zendesk, Linear). Separating transactional sending onto its own subdomain protects your primary domain's sender reputation and keeps your apex SPF record lean.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Recommended Sending Role</th>
+              <th>SPF Alignment Mechanism</th>
+              <th>DKIM Selector &amp; Gotcha</th>
+              <th>Apex SPF Lookups Added</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Google Workspace</strong></td>
+              <td>Human team mail (<code>you@yourdomain.com</code>)</td>
+              <td><code>include:_spf.google.com</code> on apex</td>
+              <td><code>google._domainkey</code> — <strong>OFF by default!</strong> Must enable 2048-bit DKIM in Admin Console</td>
+              <td><strong>3–4 lookups</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Resend</strong></td>
+              <td>OTP, password reset, app alerts (<code>noreply@mail.yourdomain.com</code> or apex)</td>
+              <td>Dedicated <code>send.&lt;domain&gt;</code> Return-Path MX + TXT (<code>include:amazonses.com</code>)</td>
+              <td><code>resend._domainkey</code> (1024/2048-bit TXT)</td>
+              <td><strong>0 lookups</strong> (evaluated on <code>send.*</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Postmark</strong></td>
+              <td>High-deliverability transactional email</td>
+              <td>Custom Return-Path CNAME <code>pm-bounces.&lt;domain&gt; -&gt; pm.mtasv.net</code></td>
+              <td><code>&lt;timestamp&gt;._domainkey</code> TXT (never reuse old selectors)</td>
+              <td><strong>0 lookups</strong> (evaluated on <code>pm-bounces.*</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Complete Copy-Paste DNS Zone Example (Google Workspace + Resend + Postmark)</h3>
+        <pre class="code"><code>; === 1. APEX DOMAIN (Google Workspace team mail) ===
+@                    MX   1  smtp.google.com.
+@                    TXT  "v=spf1 include:_spf.google.com ~all"
+google._domainkey    TXT  "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A..."
+
+; === 2. RESEND (Isolated on mail.yourdomain.com) ===
+send.mail            MX   10 feedback-smtp.us-east-1.amazonses.com.
+send.mail            TXT  "v=spf1 include:amazonses.com ~all"
+resend._domainkey.mail TXT "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC..."
+
+; === 3. POSTMARK (Custom aligned Return-Path + DKIM on tx.yourdomain.com or apex) ===
+pm-bounces           CNAME pm.mtasv.net.
+20261201120000pm._domainkey TXT "k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC..."
+
+; === 4. DMARC (Start at Stage 1 below, then progress to p=reject) ===
+_dmarc               TXT  "v=DMARC1; p=reject; sp=reject; pct=100; adkim=r; aspf=r; rua=mailto:dmarc@yourdomain.com"</code></pre>
+        <p class="mut" style="margin:10px 0 0;font-size:13px"><strong>Important:</strong> Never publish two separate <code>v=spf1</code> TXT records on the same hostname — RFC 7208 treats duplicate SPF TXT records as an automatic <code>PermError</code>. Also keep <code>~all</code> (softfail) rather than <code>-all</code> during DMARC enforcement if external mailing lists forward your mail, letting DMARC policy decide the final disposition.</p>
+      </div>
+
+      <h2 id="spf-budget">2. SPF 10-Lookup Budget: Why Stacking SaaS Includes Causes Silent <code>PermError</code></h2>
+      <div class="prose">
+        <p>
+          RFC 7208 enforces a strict ceiling of <strong>10 DNS-querying mechanisms</strong> (<code>include</code>, <code>a</code>, <code>mx</code>, <code>ptr</code>, <code>exists</code>, <code>redirect</code>) including every nested include. In our <a href="../index.html">228-domain SaaS benchmark</a>, even well-funded companies silently crossed 11+ lookups and failed SPF globally.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>SPF Mechanism</th>
+              <th>Typical Recursive DNS Lookups</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>include:_spf.google.com</code></td>
+              <td><strong>3–4</strong></td>
+              <td>Expands into <code>_netblocks</code>, <code>_netblocks2</code>, <code>_netblocks3</code></td>
+            </tr>
+            <tr>
+              <td><code>include:spf.protection.outlook.com</code></td>
+              <td><strong>2</strong></td>
+              <td>Microsoft 365</td>
+            </tr>
+            <tr>
+              <td><code>include:amazonses.com</code></td>
+              <td><strong>1</strong></td>
+              <td>Keep on Resend's <code>send.*</code> subdomain instead of apex</td>
+            </tr>
+            <tr>
+              <td><code>include:sendgrid.net</code></td>
+              <td><strong>1</strong></td>
+              <td>Better isolated via SendGrid Domain Authentication CNAMEs</td>
+            </tr>
+            <tr>
+              <td><code>include:mailgun.org</code></td>
+              <td><strong>1–2</strong></td>
+              <td>Isolate on <code>mg.yourdomain.com</code></td>
+            </tr>
+            <tr>
+              <td><code>include:servers.mcsv.net</code> (Mailchimp)</td>
+              <td><strong>2–3</strong></td>
+              <td>Isolate marketing newsletters on a subdomain</td>
+            </tr>
+            <tr>
+              <td><code>include:mail.zendesk.com</code> / HubSpot / Salesforce</td>
+              <td><strong>2–5 each</strong></td>
+              <td>Combining 2–3 CRM/helpdesk includes with Google Workspace immediately breaks the 10-lookup cap</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="rollout">3. Zero-Downtime 4-Stage Rollout From <code>p=none</code> to <code>p=reject</code></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Stage &amp; Duration</th>
+              <th>Exact <code>_dmarc.yourdomain.com</code> TXT Value</th>
+              <th>Exit Criteria Before Advancing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Stage 1: Discovery</strong><br><span class="mut">Days 1–14</span></td>
+              <td><code>v=DMARC1; p=none; adkim=r; aspf=r; rua=mailto:dmarc@yourdomain.com; fo=1</code></td>
+              <td>Inspect aggregate XML (<code>rua</code>) reports; confirm 100% of legitimate senders (Workspace, Resend, Postmark, Stripe, support desk) pass aligned DKIM or SPF.</td>
+            </tr>
+            <tr>
+              <td><strong>Stage 2: Canary Quarantine</strong><br><span class="mut">Days 15–21</span></td>
+              <td><code>v=DMARC1; p=quarantine; pct=10; adkim=r; aspf=r; rua=mailto:dmarc@yourdomain.com</code></td>
+              <td>Zero legitimate auth/receipt emails reported in spam; raise <code>pct=25</code> &rarr; <code>pct=100</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Stage 3: Staged Reject</strong><br><span class="mut">Days 22–28</span></td>
+              <td><code>v=DMARC1; p=reject; pct=25; adkim=r; aspf=r; rua=mailto:dmarc@yourdomain.com</code></td>
+              <td>Verify <code>rua</code> reports show 99.5%+ aligned pass across all active senders and zero shadow marketing tools.</td>
+            </tr>
+            <tr>
+              <td><strong>Stage 4: Full Lockdown</strong><br><span class="mut">Day 29+ (Steady State)</span></td>
+              <td><code>v=DMARC1; p=reject; sp=reject; pct=100; adkim=r; aspf=r; rua=mailto:dmarc@yourdomain.com</code></td>
+              <td>Full spoofing protection on apex and all subdomains (<code>sp=reject</code>); monitor continuously for DNS drift.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="non-sending">4. Locking Down Parked, Defensive &amp; Non-Sending Domains</h2>
+      <div class="card">
+        <p style="margin:0 0 8px;color:var(--ink2);font-size:14px">Every secondary domain you own (<code>.io</code>, <code>.ai</code>, <code>.dev</code>, typo domains, staging domains) that does not send email should publish null MX + strict reject immediately so phishers cannot spoof them:</p>
+        <pre class="code"><code>; Null MX (RFC 7505) + Reject All SPF + Strict Reject DMARC
+@       MX   0 .
+@       TXT  "v=spf1 -all"
+_dmarc  TXT  "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; rua=mailto:dmarc@yourdomain.com"</code></pre>
+      </div>
+
+      <h2 id="dig-verify">5. Exact <code>dig</code> Verification Script (Run Before &amp; After Every DNS Change)</h2>
+      <div class="card">
+        <pre class="code"><code>#!/usr/bin/env bash
+set -euo pipefail
+DOMAIN="${1:?Usage: $0 yourdomain.com [tx-subdomain]}"
+TX_SUB="${2:-mail.$DOMAIN}"
+
+echo "=== 1. Apex MX ==="
+dig +short MX "$DOMAIN"
+
+echo "=== 2. Apex SPF (Must be exactly ONE v=spf1 record) ==="
+SPF=$(dig +short TXT "$DOMAIN" | grep -i "v=spf1" || true)
+echo "${SPF:-MISSING SPF RECORD!}"
+
+echo "=== 3. DMARC Policy (_dmarc.$DOMAIN) ==="
+DMARC=$(dig +short TXT "_dmarc.$DOMAIN" || true)
+echo "${DMARC:-MISSING DMARC RECORD!}"
+
+echo "=== 4. Google Workspace DKIM (google._domainkey.$DOMAIN) ==="
+dig +short TXT "google._domainkey.$DOMAIN" | head -c 120; echo ""
+
+echo "=== 5. Resend Subdomain Return-Path &amp; DKIM ($TX_SUB) ==="
+echo -n "Return-Path SPF (send.$TX_SUB): "
+dig +short TXT "send.$TX_SUB" | grep -i "v=spf1" || echo "none"
+echo -n "Resend DKIM (resend._domainkey.$TX_SUB): "
+dig +short TXT "resend._domainkey.$TX_SUB" | head -c 100; echo ""
+
+echo "=== 6. Postmark Custom Return-Path CNAME (pm-bounces.$DOMAIN) ==="
+dig +short CNAME "pm-bounces.$DOMAIN" || echo "none"</code></pre>
+      </div>
+
+      <h2 id="automation">6. Prevent Silent DNS Drift With GitHub Actions &amp; MCP</h2>
+      <div class="prose">
+        <p>
+          Email authentication rarely breaks on day one — it breaks six months later when someone adds a second <code>v=spf1</code> record for a CRM, adds a fifth <code>include:</code> past the 10-lookup cap, or rotates DNS registrars without copying <code>_dmarc</code>. Automate a weekly or per-deploy check in 5 lines of YAML:
+        </p>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0">
+          <h3>Scheduled Weekly DNS + Security Audit (GitHub Actions)</h3>
+          <pre class="code"><code>on:
+  schedule:
+    - cron: '0 9 * * 1' # Every Monday 09:00 UTC
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: zColdWater/shipbastion-action@v1
+        with:
+          url: https://yourdomain.com
+          fail-below-grade: B</code></pre>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <h3>Audit Live DNS From Cursor / Claude Code (MCP)</h3>
+          <p class="mut" style="margin:0 0 8px;font-size:13.5px">Connect <code>https://api.shipbastion.com/mcp</code> and run <code>audit_email_deliverability</code> on your domain before switching <code>p=none</code> to <code>p=reject</code>:</p>
+          <pre class="code"><code>{
+  "mcpServers": {
+    "shipbastion": {
+      "url": "https://api.shipbastion.com/mcp"
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="cta-panel">
+        <div style="max-width:650px">
+          <h3 style="margin:0 0 6px;font-size:18px">Verify Your Recursive SPF Lookup Depth, DKIM &amp; DMARC Live</h3>
+          <p style="margin:0;color:var(--ink2);font-size:14px">Run a free passive launch audit across Email DNS, Security headers/secrets, and <code>/llms.txt</code> at <a href="https://shipbastion.com" target="_blank" rel="noopener"><strong>shipbastion.com</strong></a>, or flatten over-budget SPF records free at <a href="https://inbox.shipbastion.com/spf-flattener" target="_blank" rel="noopener"><strong>inbox.shipbastion.com/spf-flattener</strong></a>.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-pri" href="https://shipbastion.com" target="_blank" rel="noopener">Audit Your Domain Free &rarr;</a>
+          <a class="btn" href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">GitHub Action (@v1)</a>
+        </div>
+      </div>
+
+      <h2 id="faq">7. Frequently Asked Questions</h2>
+      <details class="faq" open>
+        <summary>Do BOTH SPF and DKIM have to align for DMARC <code>p=reject</code> to pass?</summary>
+        <p>No. DMARC passes as soon as <strong>either</strong> SPF passes with Return-Path alignment <strong>or</strong> DKIM passes with <code>d=</code> domain alignment. Configuring both is still essential because DKIM survives automated email forwarding (where SPF breaks), while aligned SPF backs up messages whose body or headers are rewritten.</p>
+      </details>
+      <details class="faq" open>
+        <summary>Should I add <code>include:amazonses.com</code> to my apex SPF record when using Resend?</summary>
+        <p>No. Resend evaluates SPF against its dedicated <code>send.&lt;domain&gt;</code> Return-Path subdomain, not your apex domain. Adding <code>include:amazonses.com</code> to your apex wastes a DNS lookup for no alignment gain. Similarly, Postmark recommends a custom <code>pm-bounces</code> CNAME instead of adding <code>spf.mtasv.net</code> at the apex.</p>
+      </details>
+      <details class="faq" open>
+        <summary>Why did Google Workspace emails start bouncing after enabling DMARC <code>p=reject</code>?</summary>
+        <p>Because Google Workspace ships with custom-domain DKIM turned off by default, signing mail with <code>gappssmtp.com</code> (which fails DMARC alignment). Any forwarded Google Workspace email fails SPF and therefore fails DMARC completely unless 2048-bit custom DKIM (<code>google._domainkey</code>) is enabled in Google Admin.</p>
+      </details>
+      <details class="faq" open>
+        <summary>Should I set <code>adkim=s; aspf=s</code> (strict) or <code>adkim=r; aspf=r</code> (relaxed)?</summary>
+        <p>Use relaxed alignment (<code>adkim=r; aspf=r</code>) for active SaaS domains. Strict SPF alignment (<code>aspf=s</code>) requires exact hostname equality between Return-Path and Header From, which breaks Resend's <code>send.*</code> and Postmark's <code>pm-bounces.*</code> SPF alignment whenever Header From uses the apex domain. Reserve strict alignment for parked/non-sending domains.</p>
+      </details>
+      <details class="faq" open>
+        <summary>How do I inspect DMARC <code>rua</code> aggregate reports without paying for enterprise SaaS?</summary>
+        <p>You can point <code>rua=mailto:dmarc@yourdomain.com</code> to a free tier report parser (such as Cloudflare DMARC Management if your DNS is on Cloudflare, or Postmark's free weekly DMARC digest). If your <code>rua</code> mailbox is on a different domain than the sending domain, remember to publish the RFC 7489 external reporting authorization TXT record on the receiver domain.</p>
+      </details>
+      <details class="faq" open>
+        <summary>How can I automatically alert my team if a future DNS change breaks SPF or DMARC?</summary>
+        <p>Add a scheduled weekly GitHub Actions workflow calling <a href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener"><code>zColdWater/shipbastion-action@v1</code></a> with <code>fail-below-grade: B</code>, or inspect DNS posture interactively before changes via the remote MCP server at <code>https://api.shipbastion.com/mcp</code>.</p>
+      </details>
+    </article>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap ft-row">
+      <div>&copy; 2026 ShipBastion &middot; Open Launch Readiness Benchmarks &amp; Reference Guides</div>
+      <div class="ft-links">
+        <a href="../index.html">Hub</a>
+        <a href="../indie-launch-benchmark-2026/">Show HN Study</a>
+        <a href="../vibe-coding-security-checklist-2026/">Vibe Security Checklist</a>
+        <a href="../llms-txt-and-ai-crawler-guide-2026/">llms.txt Guide</a>
+        <a href="https://shipbastion.com" target="_blank" rel="noopener">ShipBastion</a>
+        <a href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">GitHub Action</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

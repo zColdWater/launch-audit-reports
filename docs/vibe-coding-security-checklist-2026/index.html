@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The 2026 Vibe-Coding Security Checklist: Preventing Supabase RLS Exposure, Leaked Frontend API Keys &amp; Missing CSP in Cursor, Lovable, and Bolt Apps</title>
+  <meta name="description" content="Production 2026 security checklist for Cursor, Lovable, Bolt, and v0 web apps: exact PostgreSQL Supabase RLS audit SQL, NEXT_PUBLIC_/VITE_ secret hygiene, production CSP/HSTS headers, curl verification scripts, and CI/CD automation." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://zcoldwater.github.io/launch-audit-reports/vibe-coding-security-checklist-2026/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The 2026 Vibe-Coding Security Checklist: Supabase RLS, Frontend API Keys &amp; CSP" />
+  <meta property="og:description" content="Copy-paste PostgreSQL RLS policies, Vercel/Netlify/Next.js CSP configs, .cursor/rules guardrails, and exact curl verification scripts for AI-built web apps." />
+  <meta property="og:url" content="https://zcoldwater.github.io/launch-audit-reports/vibe-coding-security-checklist-2026/" />
+  <meta property="og:image" content="https://brand.shipbastion.com/assets/og-benchmark-vibe-coding-2026.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://brand.shipbastion.com/assets/og-benchmark-vibe-coding-2026.png" />
+  <link rel="stylesheet" href="../compare/compare.css" />
+  <style>
+    pre.code{background:#0f172a;color:#e2e8f0;border:1px solid #1e293b;border-radius:10px;padding:16px;overflow-x:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:12px 0 0}
+    pre.code code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+    .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 26px}
+    @media(max-width:760px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+    .stat-box{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px;box-shadow:var(--sh-sm)}
+    .stat-num{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+    .stat-lbl{font-size:12.5px;color:var(--mut);margin-top:5px;font-weight:600}
+    .toc{background:var(--bg-sub);border:1px solid var(--bd);border-radius:12px;padding:16px 20px;margin:18px 0 26px}
+    .toc ol{margin:8px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 20px;font-size:13.5px}
+    .chk-list{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:8px}
+    .chk-list li{padding:10px 13px;background:var(--bg-sub);border:1px solid var(--bd);border-radius:9px;font-size:14px;color:var(--ink2)}
+    .chk-list li strong{color:var(--ink)}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Launch Audit Reports", "item": "https://zcoldwater.github.io/launch-audit-reports/"},
+          {"@type": "ListItem", "position": 2, "name": "2026 Vibe-Coding Security Checklist", "item": "https://zcoldwater.github.io/launch-audit-reports/vibe-coding-security-checklist-2026/"}
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "The 2026 Vibe-Coding Security Checklist: Preventing Supabase RLS Exposure, Leaked Frontend API Keys & Missing CSP in Cursor, Lovable, and Bolt Apps",
+        "description": "Engineering security checklist for AI-generated web apps built with Cursor, Lovable, Bolt, v0, Next.js, and Supabase — covering Row Level Security SQL, secret bundle hygiene, security headers, curl audits, and GitHub Actions automation.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "author": {"@type": "Organization", "name": "ShipBastion Engineering"},
+        "publisher": {"@type": "Organization", "name": "ShipBastion", "url": "https://shipbastion.com"},
+        "mainEntityOfPage": "https://zcoldwater.github.io/launch-audit-reports/vibe-coding-security-checklist-2026/",
+        "proficiencyLevel": "Intermediate",
+        "dependencies": "PostgreSQL / Supabase, Next.js or Vite, Vercel / Netlify / Cloudflare, curl"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is it safe to expose NEXT_PUBLIC_SUPABASE_ANON_KEY or VITE_SUPABASE_ANON_KEY in frontend JavaScript?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, the Supabase anon (publishable) key is designed to live in browser code — provided Row Level Security (RLS) is enabled and restrictive policies exist on every table in the public schema. Without RLS enabled, anyone holding the anon key can query, insert, update, or delete every row directly through the PostgREST REST API. By contrast, SUPABASE_SERVICE_ROLE_KEY bypasses RLS completely and must never appear in any client bundle or NEXT_PUBLIC_/VITE_ variable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I check in 10 seconds if my Supabase tables are publicly readable without RLS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run two checks: inside the Supabase SQL Editor, query pg_class joined with pg_namespace for relrowsecurity = false in the public schema; and externally, send a read-only curl HEAD request with Prefer: count=exact and your anon key against https://<project-ref>.supabase.co/rest/v1/<table>?select=*. A Content-Range header returning rows (e.g. 0-0/412) confirms unauthenticated public read exposure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do so many Cursor, Lovable, and Bolt apps ship with zero security headers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hosting platforms optimize for zero-breakage defaults. In our live N=100 Show HN audit, 40% of newly shipped apps emitted 0 of 5 baseline HTTP security headers and 75% omitted Content-Security-Policy entirely. Vercel emits HSTS by default but leaves CSP, X-Frame-Options, nosniff, and Referrer-Policy unset; Cloudflare leaves HSTS off by default; and static SPA generators rarely write vercel.json or _headers unless explicitly instructed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does disabling source maps in Next.js or Vite protect leaked API keys?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Disabling productionBrowserSourceMaps (Next.js) or build.sourcemap (Vite) prevents exposing your original TypeScript source tree and comments, which is good hygiene, but any environment variable prefixed with NEXT_PUBLIC_ or VITE_ is still inlined directly into the minified JavaScript bundle. Secret keys (OpenAI, Anthropic, Stripe secret, Resend, Supabase service_role) must stay strictly inside server-side Route Handlers, Server Actions, or Edge Functions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is CVE-2025-29927 and how does it affect AI-built Next.js apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CVE-2025-29927 is a critical Next.js authorization bypass vulnerability where sending a crafted x-middleware-subrequest HTTP header caused older Next.js versions (prior to 14.2.25 and 15.2.3) to skip middleware.ts authentication checks. Upgrade Next.js to a patched release, strip untrusted x-middleware-subrequest headers at your reverse proxy, and always enforce authorization inside your data access layer rather than solely in middleware."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I automatically run this security checklist on every GitHub pull request or inside Cursor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Add uses: zColdWater/shipbastion-action@v1 to any GitHub Actions workflow with url and fail-below-grade: C to audit TLS, headers, CSP, leaked frontend secrets, Supabase RLS, email DNS, and /llms.txt automatically on every PR. Inside Cursor, Claude Code, or Codex, connect the read-only remote MCP server at https://api.shipbastion.com/mcp, or run a free one-click audit at https://shipbastion.com."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="top"><div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="mark">SB</span><span>ShipBastion Engineering Guides</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html">Benchmark Hub</a>
+      <a href="../indie-launch-benchmark-2026/">Show HN Study (N=100)</a>
+      <a href="../llms-txt-and-ai-crawler-guide-2026/">llms.txt &amp; AI Bots</a>
+      <a href="../dmarc-spf-dkim-saas-guide-2026/">DMARC p=reject</a>
+      <a href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">GitHub Action</a>
+      <a class="btn btn-pri btn-sm" href="https://shipbastion.com" target="_blank" rel="noopener">Free Live Audit &rarr;</a>
+    </nav>
+  </div></header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">Launch Audit Reports</a> / 2026 Pillar Reference Guide</div>
+      <span class="eyebrow">AppSec &amp; Vibe-Coding Reference &middot; Updated December 2026</span>
+      <h1>The 2026 Vibe-Coding Security Checklist: Preventing Supabase RLS Exposure, Leaked Frontend API Keys &amp; Missing CSP in Cursor, Lovable, and Bolt Apps</h1>
+      <p class="lead">
+        AI coding workflows collapse time-to-deploy from weeks to an afternoon — and consistently reproduce the same five production vulnerabilities. This field guide provides exact PostgreSQL RLS audit SQL, secret-hygiene rules, copy-paste CSP &amp; header configs, terminal <code>curl</code> checks, and CI/CD automation.
+      </p>
+      <div class="hero-acts">
+        <a class="btn btn-pri" href="https://shipbastion.com" target="_blank" rel="noopener">Audit Your Live URL Free &rarr;</a>
+        <a class="btn btn-dark" href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">Add GitHub Action (@v1)</a>
+        <a class="btn" href="#terminal-verify">Jump to curl Audit Script</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <article>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--bad-fg)">75%</div>
+          <div class="stat-lbl">Show HN Apps Missing Enforcing CSP (N=100)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--bad-fg)">40%</div>
+          <div class="stat-lbl">Ship 0 of 5 Core HTTP Security Headers</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--warn-fg)">20.0%</div>
+          <div class="stat-lbl">Fresh AI Apps Running Live Supabase Backends (N=55)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--bad-fg)">3.6%</div>
+          <div class="stat-lbl">Fresh AI Apps Leaking Client Secret Keys</div>
+        </div>
+      </div>
+
+      <div class="scope-box">
+        <strong>Empirical Context:</strong> Metrics on this page come from our two strictly passive, anonymized 2026 cohorts: <a href="../indie-launch-benchmark-2026/">100 live Show HN launches</a> (Nov–Dec 2026) and <a href="../vibe-security-2026/">55 freshly pushed AI/vibe-coded web apps</a> (6,126 read-only checks). Every check below is non-destructive and safe to run against your own staging or production domain.
+      </div>
+
+      <nav class="toc" aria-label="Table of Contents">
+        <strong>In this checklist:</strong>
+        <ol>
+          <li><a href="#supabase-rls">Supabase RLS, PostgREST &amp; Storage Exposure</a></li>
+          <li><a href="#frontend-keys">Frontend API Key Hygiene (<code>NEXT_PUBLIC_</code> &amp; <code>VITE_</code>)</a></li>
+          <li><a href="#csp-headers">Production CSP, HSTS &amp; Security Headers by Host</a></li>
+          <li><a href="#dotfiles-cves">Source Maps, Exposed Dotfiles &amp; Framework CVEs</a></li>
+          <li><a href="#cursor-rules">Preventing Regressions with <code>.cursor/rules</code></a></li>
+          <li><a href="#terminal-verify">15-Second Terminal <code>curl</code> Verification Script</a></li>
+          <li><a href="#automation">Continuous Audits via GitHub Actions &amp; MCP</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="supabase-rls">1. Supabase Row Level Security (RLS), PostgREST &amp; Storage Exposure</h2>
+      <div class="prose">
+        <p>
+          Lovable, Bolt.new, v0, and Cursor frequently generate working prototypes by calling <code>@supabase/supabase-js</code> directly from the browser using your project URL and <code>anon</code> key. Because Supabase exposes every table in the <code>public</code> schema via PostgREST automatically, <strong>forgetting <code>ALTER TABLE ... ENABLE ROW LEVEL SECURITY</code> turns your database into a world-readable and world-writable HTTP API</strong>.
+        </p>
+        <p>
+          A second common AI-generated bug is enabling RLS with a permissive "fix it fast" policy such as <code>USING (true)</code> or <code>WITH CHECK (true)</code> on <code>users</code>, <code>subscriptions</code>, or <code>api_keys</code> tables, or leaving public <code>storage.objects</code> buckets writable by any authenticated user.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Step 1A — Audit Every Public Table Missing RLS (Run in Supabase SQL Editor)</h3>
+        <p class="mut" style="margin:0;font-size:13.5px">This query flags every table in <code>public</code> where RLS is disabled, plus any overly permissive policy returning <code>true</code> for <code>anon</code> or <code>authenticated</code> roles.</p>
+        <pre class="code"><code>-- 1. Find tables in public schema with RLS DISABLED (CRITICAL)
+SELECT n.nspname AS schema_name,
+       c.relname AS table_name,
+       c.relrowsecurity AS rls_enabled,
+       c.relforcerowsecurity AS rls_forced
+FROM pg_class c
+JOIN pg_namespace n ON n.oid = c.relnamespace
+WHERE n.nspname = 'public'
+  AND c.relkind = 'r'
+  AND c.relrowsecurity = false
+ORDER BY c.relname;
+
+-- 2. Inspect policies that allow unrestricted access (qual = 'true' or with_check = 'true')
+SELECT schemaname, tablename, policyname, roles, cmd, qual, with_check
+FROM pg_policies
+WHERE schemaname = 'public'
+  AND (qual = 'true' OR with_check = 'true')
+ORDER BY tablename, cmd;</code></pre>
+      </div>
+
+      <div class="card">
+        <h3>Step 1B — Apply Strict Tenant-Scoped RLS &amp; Lock Down Public Schema</h3>
+        <pre class="code"><code>-- Enable and force RLS on user-owned tables
+ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.projects FORCE ROW LEVEL SECURITY;
+
+-- Drop accidental catch-all prototype policies
+DROP POLICY IF EXISTS "Enable read access for all users" ON public.projects;
+DROP POLICY IF EXISTS "Enable all for authenticated users" ON public.projects;
+
+-- Explicit per-operation tenant isolation
+CREATE POLICY "projects_select_own"
+  ON public.projects FOR SELECT
+  TO authenticated
+  USING (auth.uid() = user_id);
+
+CREATE POLICY "projects_insert_own"
+  ON public.projects FOR INSERT
+  TO authenticated
+  WITH CHECK (auth.uid() = user_id);
+
+CREATE POLICY "projects_update_own"
+  ON public.projects FOR UPDATE
+  TO authenticated
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);
+
+CREATE POLICY "projects_delete_own"
+  ON public.projects FOR DELETE
+  TO authenticated
+  USING (auth.uid() = user_id);
+
+-- Revoke anonymous execution on sensitive RPC functions
+REVOKE EXECUTE ON FUNCTION public.admin_grant_credits(uuid, integer) FROM anon, authenticated;</code></pre>
+      </div>
+
+      <div class="card">
+        <h3>Step 1C — External Read-Only Self-Test (Safe <code>HEAD</code> Count Probe)</h3>
+        <p class="mut" style="margin:0;font-size:13.5px">Verify from outside your network that an unauthenticated client using your public <code>anon</code> key receives <code>0</code> rows on private tables (never downloads row bodies):</p>
+        <pre class="code"><code>SUPABASE_URL="https://YOUR_PROJECT_REF.supabase.co"
+ANON_KEY="YOUR_PUBLIC_ANON_KEY"
+
+for tbl in users profiles projects subscriptions api_keys invoices; do
+  printf "%-16s -> " "$tbl"
+  curl -sSI \
+    -H "apikey: $ANON_KEY" \
+    -H "Authorization: Bearer $ANON_KEY" \
+    -H "Prefer: count=exact" \
+    "$SUPABASE_URL/rest/v1/$tbl?select=id" \
+    | grep -iE "^(HTTP/|content-range:)" | tr '\r\n' ' '
+  echo ""
+done</code></pre>
+      </div>
+
+      <h2 id="frontend-keys">2. Frontend API Key Hygiene: What Can vs. Must Never Ship in JS Bundles</h2>
+      <div class="prose">
+        <p>
+          In Next.js, any environment variable starting with <code>NEXT_PUBLIC_</code> is statically replaced into client JavaScript chunks at build time. In Vite (used by Lovable and Bolt.new), the same applies to <code>VITE_</code>. AI assistants frequently prefix secret keys with <code>NEXT_PUBLIC_</code> or <code>VITE_</code> to "fix" a client-side <code>undefined</code> error — instantly exposing billing credentials to every visitor's DevTools network tab.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Credential / Prefix</th>
+              <th>Safe in Client Bundle?</th>
+              <th>Real Blast Radius If Exposed</th>
+              <th>Correct Architecture</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>SUPABASE_SERVICE_ROLE_KEY</code> (JWT <code>role: service_role</code>)</td>
+              <td><span class="pill p-bad">NEVER</span></td>
+              <td>Complete RLS bypass; full read/write/delete of every database table &amp; Storage bucket</td>
+              <td>Server Route Handlers / Edge Functions only (no <code>NEXT_PUBLIC_</code> or <code>VITE_</code>)</td>
+            </tr>
+            <tr>
+              <td>OpenAI (<code>sk-proj-...</code>), Anthropic (<code>sk-ant-...</code>), Gemini keys</td>
+              <td><span class="pill p-bad">NEVER</span></td>
+              <td>Automated bot scraping within minutes; unbounded token billing exhaustion</td>
+              <td>Proxy LLM calls through an authenticated backend route with per-user rate limits</td>
+            </tr>
+            <tr>
+              <td>Stripe Secret (<code>sk_live_...</code>) &amp; Webhook Secret (<code>whsec_...</code>)</td>
+              <td><span class="pill p-bad">NEVER</span></td>
+              <td>Refund issuance, customer PII extraction, forged webhook subscription upgrades</td>
+              <td>Server-only env vars; verify raw request body signature with <code>stripe.webhooks.constructEvent</code></td>
+            </tr>
+            <tr>
+              <td>Resend (<code>re_...</code>), Postmark Server Token, AWS IAM (<code>AKIA...</code>)</td>
+              <td><span class="pill p-bad">NEVER</span></td>
+              <td>Phishing emails sent from your verified domain; cloud account takeover</td>
+              <td>Server-only env vars; rotate immediately if ever committed to Git or bundled</td>
+            </tr>
+            <tr>
+              <td><code>DATABASE_URL</code> (<code>postgres://</code>, <code>mongodb+srv://</code>, <code>redis://</code>)</td>
+              <td><span class="pill p-bad">NEVER</span></td>
+              <td>Direct database login from external hosts</td>
+              <td>Server-only; enforce SSL + least-privilege DB role</td>
+            </tr>
+            <tr>
+              <td>Supabase <code>anon</code> key, Stripe <code>pk_live_</code>, PostHog project token</td>
+              <td><span class="pill p-ok">Public by Design</span></td>
+              <td>Safe <strong>only when</strong> RLS (Supabase) or server-side authorization enforces access</td>
+              <td>OK in <code>NEXT_PUBLIC_</code> / <code>VITE_</code>; lock down RLS &amp; allowed origins</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="csp-headers">3. Production CSP, HSTS &amp; Security Headers Across Hosting Defaults</h2>
+      <div class="prose">
+        <p>
+          In our <a href="../indie-launch-benchmark-2026/">N=100 Show HN benchmark</a>, platform defaults dictated security posture far more than framework choice. Over 74% of freshly launched apps omitted <code>Content-Security-Policy</code>, and 15% still served plaintext <code>HTTP 200</code> on port 80 because Cloudflare's <em>Always Use HTTPS</em> toggle was never turned on.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hosting / CDN</th>
+              <th>Observed Default Posture (N=100)</th>
+              <th>What You Must Configure Manually</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Vercel</strong></td>
+              <td>HSTS 100% · CSP 16.7% · Clickjacking 16.7% · <code>nosniff</code> 25%</td>
+              <td>Add <code>headers</code> array in <code>vercel.json</code> or <code>next.config.mjs</code></td>
+            </tr>
+            <tr>
+              <td><strong>Cloudflare</strong></td>
+              <td>HSTS 25.6% · 27.9% answer plaintext HTTP 200 · CSP 27.9%</td>
+              <td>Enable <em>Always Use HTTPS</em> + HSTS in SSL/TLS, plus Response Header Transform Rule</td>
+            </tr>
+            <tr>
+              <td><strong>Netlify / Bolt.new</strong></td>
+              <td>Automatic HTTPS; security headers unset unless declared</td>
+              <td>Commit <code>public/_headers</code> file with all 6 headers</td>
+            </tr>
+            <tr>
+              <td><strong>Nginx / Self-hosted VPS</strong></td>
+              <td>37.5% HSTS · 12.5% CSP</td>
+              <td>Add <code>return 301 https://$host$request_uri;</code> on :80 + <code>add_header ... always;</code></td>
+            </tr>
+            <tr>
+              <td><strong>GitHub Pages</strong></td>
+              <td>0.00 / 5 security headers (custom headers unsupported)</td>
+              <td>Front custom domain with Cloudflare Proxy + Transform Rules, or move apps to Vercel/Cloudflare Pages</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Copy-Paste Config A — Vercel (<code>vercel.json</code>) for Next.js / Vite / Lovable / Bolt</h3>
+        <pre class="code"><code>{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains; preload" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+        }
+      ]
+    }
+  ]
+}</code></pre>
+        <p class="mut" style="margin:10px 0 0;font-size:13px"><strong>Tip for Next.js App Router inline hydration scripts:</strong> Use nonce-based CSP inside <code>middleware.ts</code> (generating a per-request <code>crypto.randomUUID()</code> base64 nonce and setting <code>script-src 'self' 'nonce-${nonce}' 'strict-dynamic'</code>) rather than falling back to <code>script-src 'unsafe-inline'</code>. Start with <code>Content-Security-Policy-Report-Only</code> for 24 hours on staging if you embed third-party widgets.</p>
+      </div>
+
+      <div class="card">
+        <h3>Copy-Paste Config B — Netlify &amp; Cloudflare Pages (<code>public/_headers</code>)</h3>
+        <pre class="code"><code>/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; object-src 'none'</code></pre>
+      </div>
+
+      <h2 id="dotfiles-cves">4. Source Maps, Exposed Dotfiles &amp; Framework CVEs (Next.js CVE-2025-29927)</h2>
+      <div class="card">
+        <ul class="chk-list">
+          <li><strong>Disable public production source maps:</strong> Set <code>productionBrowserSourceMaps: false</code> in <code>next.config.mjs</code> and <code>build: { sourcemap: false }</code> in <code>vite.config.ts</code> (or upload <code>.map</code> files privately to Sentry and delete them before deploy).</li>
+          <li><strong>Patch Next.js middleware bypass (<code>CVE-2025-29927</code>):</strong> Ensure Next.js is at least <code>14.2.25+</code> or <code>15.2.3+</code> (or <code>16.x</code>), strip external <code>x-middleware-subrequest</code> headers at Nginx/Caddy, and always verify session ownership inside your actual API route or Server Action.</li>
+          <li><strong>Block dotfiles &amp; backup files on self-hosted servers:</strong> Deny <code>/.env</code>, <code>/.git/</code>, <code>/.DS_Store</code>, and <code>*.bak</code> at the web server layer (<code>location ~ /\.(?!well-known) { deny all; }</code> in Nginx).</li>
+          <li><strong>Audit CORS &amp; session cookies:</strong> Never pair <code>Access-Control-Allow-Credentials: true</code> with reflected arbitrary <code>Origin</code> headers. Ensure auth cookies set <code>HttpOnly; Secure; SameSite=Lax</code> (or <code>Strict</code>).</li>
+          <li><strong>Check dangling CNAMEs:</strong> Remove stale DNS CNAME records pointing to deleted Vercel, Netlify, GitHub Pages, or S3 buckets to prevent subdomain takeover.</li>
+        </ul>
+      </div>
+
+      <h2 id="cursor-rules">5. Prevent AI Regressions with <code>.cursor/rules/security.mdc</code></h2>
+      <div class="card">
+        <p style="margin:0 0 8px;color:var(--ink2);font-size:14px">Drop this rule file into your repo so Cursor, Windsurf, or Claude Code stop re-introducing frontend secrets and RLS gaps during future prompts:</p>
+        <pre class="code"><code>---
+description: Production security guardrails for web apps, API routes, and Supabase schemas
+globs: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.mjs", "**/*.sql", "vercel.json", "next.config.*"]
+alwaysApply: true
+---
+
+# Mandatory Security Rules
+1. NEVER prefix secret keys (SUPABASE_SERVICE_ROLE_KEY, STRIPE_SECRET_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY, RESEND_API_KEY, DATABASE_URL) with NEXT_PUBLIC_ or VITE_.
+2. Every new CREATE TABLE in the public schema MUST include:
+   - ALTER TABLE ... ENABLE ROW LEVEL SECURITY;
+   - Explicit least-privilege SELECT/INSERT/UPDATE/DELETE policies scoped to auth.uid().
+   - NEVER write USING (true) or WITH CHECK (true) for private user data.
+3. Never rely solely on Next.js middleware.ts for authorization; always re-verify auth and tenant ownership inside Route Handlers and Server Actions.
+4. Keep productionBrowserSourceMaps: false and never weaken CSP by adding 'unsafe-eval' or wildcard script-src *.
+5. Before merging to main, run the ShipBastion audit (MCP or GitHub Action) against the preview URL.</code></pre>
+      </div>
+
+      <h2 id="terminal-verify">6. 15-Second Terminal Verification Script (<code>curl</code>)</h2>
+      <div class="card">
+        <p style="margin:0 0 8px;color:var(--ink2);font-size:14px">Run this zero-dependency bash snippet against your deployed domain before posting on Hacker News, Product Hunt, or X:</p>
+        <pre class="code"><code>#!/usr/bin/env bash
+set -euo pipefail
+DOMAIN="${1:?Usage: $0 yourdomain.com}"
+
+echo "=== 1. Port 80 -> HTTPS Redirect Check ==="
+curl -sSI --max-time 8 "http://$DOMAIN/" | head -n 5
+
+echo "=== 2. Core Security Headers Check ==="
+curl -sSI --max-time 8 "https://$DOMAIN/" \
+  | grep -iE "^(HTTP/|strict-transport-security|content-security-policy|x-frame-options|x-content-type-options|referrer-policy|permissions-policy|server|x-powered-by):"
+
+echo "=== 3. Sensitive Path Exposure Check (Expect 404/403, NOT 200 text/plain) ==="
+for p in /.env /.env.local /.git/HEAD /.git/config /swagger.json /openapi.json; do
+  RES=$(curl -sS -o /dev/null -w "%{http_code} %{content_type} %{size_download}B" --max-time 6 "https://$DOMAIN$p")
+  printf "%-18s -> %s\n" "$p" "$RES"
+done
+
+echo "=== 4. Quick Client-Bundle Secret Pattern Check (First 5 Same-Origin JS Files) ==="
+curl -sSL --max-time 10 "https://$DOMAIN/" \
+  | grep -Eo 'src="(/[^"]+\.js)"' | cut -d'"' -f2 | sort -u | head -n 5 \
+  | while read -r js; do
+      HITS=$(curl -sSL --max-time 10 "https://$DOMAIN$js" \
+        | grep -Eo '(sk_live_[0-9a-zA-Z]{20,}|sk-proj-[0-9a-zA-Z_-]{20,}|sk-ant-[0-9a-zA-Z_-]{20,}|AKIA[0-9A-Z]{16}|service_role)' \
+        | sort -u || true)
+      if [ -n "$HITS" ]; then
+        echo "WARNING: potential secret marker in $js -> $HITS"
+      else
+        echo "OK: no obvious secret patterns in $js"
+      fi
+    done</code></pre>
+      </div>
+
+      <h2 id="automation">7. Automate This Checklist in CI/CD &amp; Inside Your AI Editor</h2>
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0">
+          <h3>GitHub Actions CI Gate (5 Lines, Zero Deps)</h3>
+          <p class="mut" style="margin:0 0 8px;font-size:13.5px">Enforce a minimum launch-readiness grade on every PR or deploy and publish an executive Job Summary with <a href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener"><code>zColdWater/shipbastion-action@v1</code></a>:</p>
+          <pre class="code"><code>- name: ShipBastion Launch Audit
+  uses: zColdWater/shipbastion-action@v1
+  with:
+    url: https://yourapp.com
+    fail-below-grade: C
+    comment-pr: true</code></pre>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <h3>Remote MCP Server (Cursor / Claude Code / Codex)</h3>
+          <p class="mut" style="margin:0 0 8px;font-size:13.5px">Connect the read-only ShipBastion MCP server at <code>https://api.shipbastion.com/mcp</code> so your coding agent can audit your staging URL before every deploy:</p>
+          <pre class="code"><code>{
+  "mcpServers": {
+    "shipbastion": {
+      "url": "https://api.shipbastion.com/mcp"
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="cta-panel">
+        <div style="max-width:650px">
+          <h3 style="margin:0 0 6px;font-size:18px">Run a Complete 6-Phase Passive Audit in 4 Seconds</h3>
+          <p style="margin:0;color:var(--ink2);font-size:14px">Test TLS 443, up to 24 JS bundles across 52 secret signatures, 28 SPA-filtered endpoint probes, read-only Supabase RLS &amp; Firebase rules, and 10 Mozilla Observatory headers with zero signup at <a href="https://shipbastion.com" target="_blank" rel="noopener"><strong>shipbastion.com</strong></a>.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-pri" href="https://shipbastion.com" target="_blank" rel="noopener">Scan Your App Free &rarr;</a>
+          <a class="btn" href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">GitHub Action</a>
+        </div>
+      </div>
+
+      <h2 id="faq">8. Frequently Asked Questions</h2>
+      <details class="faq" open>
+        <summary>Is it safe to expose <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> or <code>VITE_SUPABASE_ANON_KEY</code> in frontend JavaScript?</summary>
+        <p>Yes — Supabase's <code>anon</code> key is intentionally public so browsers can talk to PostgREST and Auth, <strong>provided Row Level Security (RLS) is enabled and restrictive policies exist on every table in <code>public</code></strong>. Without RLS, the anon key grants full database read/write access. By contrast, <code>SUPABASE_SERVICE_ROLE_KEY</code> bypasses RLS entirely and must never enter any client bundle or <code>NEXT_PUBLIC_</code> / <code>VITE_</code> env var.</p>
+      </details>
+      <details class="faq" open>
+        <summary>How can I check in 10 seconds if my Supabase tables are publicly readable without RLS?</summary>
+        <p>First, run the <code>pg_class</code> query in Section 1A inside the Supabase SQL Editor to list any table with <code>relrowsecurity = false</code>. Second, run the read-only <code>curl -I</code> probe in Section 1C with <code>Prefer: count=exact</code> and your anon key: any non-zero <code>Content-Range</code> on a private table confirms live public exposure.</p>
+      </details>
+      <details class="faq" open>
+        <summary>Why do so many Cursor, Lovable, and Bolt apps ship with zero security headers?</summary>
+        <p>Hosting platforms optimize for zero-breakage out of the box. In our <a href="../indie-launch-benchmark-2026/">N=100 Show HN benchmark</a>, 40% of live launches emitted 0 of 5 baseline HTTP security headers and 75% had no Content-Security-Policy. Adding the <code>vercel.json</code> or Netlify <code>_headers</code> block above takes under two minutes and immediately fixes clickjacking, MIME sniffing, and downgrade risks.</p>
+      </details>
+      <details class="faq" open>
+        <summary>Does disabling source maps in Next.js or Vite protect leaked API keys?</summary>
+        <p>No. Disabling <code>productionBrowserSourceMaps</code> or <code>build.sourcemap</code> hides your original unminified TypeScript source tree, which is still recommended, but any key placed in a <code>NEXT_PUBLIC_</code> or <code>VITE_</code> variable is inlined directly into the minified JavaScript bundle. Secret keys must only ever run on the server.</p>
+      </details>
+      <details class="faq" open>
+        <summary>What is <code>CVE-2025-29927</code> and how does it affect AI-built Next.js apps?</summary>
+        <p><code>CVE-2025-29927</code> allowed attackers to bypass Next.js <code>middleware.ts</code> auth checks on unpatched versions (before 14.2.25 / 15.2.3) by sending an <code>x-middleware-subrequest</code> header. Upgrade Next.js to a patched version and always perform authorization checks inside your actual Route Handlers, Server Actions, and database RLS policies.</p>
+      </details>
+      <details class="faq" open>
+        <summary>How can I automate these security checks on every pull request?</summary>
+        <p>Add <code>uses: zColdWater/shipbastion-action@v1</code> to your GitHub Actions workflow with <code>url</code> and <code>fail-below-grade: C</code>. It runs in Node 20 with zero dependencies and posts a full Security, Email DNS, and AI Search summary table directly in your GitHub Job Summary and PR comments.</p>
+      </details>
+    </article>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap ft-row">
+      <div>&copy; 2026 ShipBastion &middot; Open Launch Readiness Benchmarks &amp; Reference Guides</div>
+      <div class="ft-links">
+        <a href="../index.html">Hub</a>
+        <a href="../indie-launch-benchmark-2026/">Show HN Study</a>
+        <a href="../llms-txt-and-ai-crawler-guide-2026/">llms.txt Guide</a>
+        <a href="../dmarc-spf-dkim-saas-guide-2026/">DMARC Guide</a>
+        <a href="https://shipbastion.com" target="_blank" rel="noopener">ShipBastion</a>
+        <a href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">GitHub Action</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

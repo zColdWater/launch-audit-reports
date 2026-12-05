@@ -2,6 +2,14 @@
 
 > Live measured SPF/DMARC/MX email deliverability and /llms.txt, robots.txt AI crawler & JSON-LD Schema readiness across 228 top SaaS & developer-tool domains, plus 10 copy-paste troubleshooting guides.
 
+## 2026 Evergreen Engineering Pillar Guides & Show HN Benchmark
+- [The 2026 Vibe-Coding Security Checklist: Preventing Supabase RLS Exposure, Leaked Frontend API Keys & Missing CSP in Cursor, Lovable, and Bolt Apps](https://zcoldwater.github.io/launch-audit-reports/vibe-coding-security-checklist-2026/): Copy-paste PostgreSQL RLS audit SQL, NEXT_PUBLIC_/VITE_ secret hygiene table, Vercel/Netlify/Next.js CSP configs, .cursor/rules/security.mdc, curl verification script, and GitHub Action CI gate.
+- [How to Configure /llms.txt, OAI-SearchBot, and PerplexityBot for SaaS Apps in 2026 (Plus Fixing SPA Soft-404s)](https://zcoldwater.github.io/launch-audit-reports/llms-txt-and-ai-crawler-guide-2026/): Search vs. training AI bot robots.txt matrix, production /llms.txt template + Next.js route, fixing SPA HTML soft-404 traps on Vercel/Netlify/Cloudflare/Nginx, Schema.org JSON-LD, and curl verification.
+- [Moving SaaS Email from DMARC p=none to p=reject Without Breaking Resend, Postmark, or Google Workspace](https://zcoldwater.github.io/launch-audit-reports/dmarc-spf-dkim-saas-guide-2026/): Multi-provider DNS architecture, SPF 10-lookup budget, zero-downtime 4-stage DMARC rollout from p=none to p=reject, parked domain lockdown, and dig verification script.
+- [2026 Indie App Launch Readiness Benchmark (N=100 Show HN Apps)](https://zcoldwater.github.io/launch-audit-reports/indie-launch-benchmark-2026/): Strictly passive audit of 100 standalone Show HN web apps measuring HTTP security headers, SPF/DMARC enforcement, /llms.txt, SPA soft-404 traps, and JSON-LD.
+- [ShipBastion Launch Audit GitHub Action (zColdWater/shipbastion-action@v1)](https://github.com/zColdWater/shipbastion-action): Zero-dependency Node 20 GitHub Action auditing Security, Email DNS, and AI Search on every PR/deploy with Job Summary tables and grade gates.
+- [ShipBastion Live Scanner & Remote MCP Server](https://shipbastion.com): Free passive web audit (https://shipbastion.com) and remote MCP endpoint (https://api.shipbastion.com/mcp).
+
 ## Benchmark Hub & Live Cloud Web Apps (2026)
 - State of AI & Vibe-Coded Web App Security (2026) — 55 Live Apps Audited (6,120+ Checks): https://zcoldwater.github.io/launch-audit-reports/vibe-security-2026/
 - State of SaaS Email Deliverability & DMARC Enforcement (2026) — 228 Domains: https://zcoldwater.github.io/launch-audit-reports/email-deliverability-2026/

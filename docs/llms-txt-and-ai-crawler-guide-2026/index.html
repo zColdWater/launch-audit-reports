@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>How to Configure /llms.txt, OAI-SearchBot, and PerplexityBot for SaaS Apps in 2026 (Plus Fixing SPA Soft-404s)</title>
+  <meta name="description" content="Complete 2026 engineering guide to /llms.txt, robots.txt AI search vs. training bot rules (OAI-SearchBot, PerplexityBot, ClaudeBot, GPTBot), fixing Vercel/Netlify/Nginx SPA HTML soft-404 traps, Schema.org JSON-LD, and curl verification." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://zcoldwater.github.io/launch-audit-reports/llms-txt-and-ai-crawler-guide-2026/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Configure /llms.txt, OAI-SearchBot &amp; PerplexityBot for SaaS in 2026 (Plus Fixing SPA Soft-404s)" />
+  <meta property="og:description" content="Copy-paste robots.txt policies, /llms.txt templates, SPA rewrite exclusions for Vercel/Netlify/Cloudflare/Nginx, JSON-LD SoftwareApplication schema, and curl audit scripts." />
+  <meta property="og:url" content="https://zcoldwater.github.io/launch-audit-reports/llms-txt-and-ai-crawler-guide-2026/" />
+  <meta property="og:image" content="https://brand.shipbastion.com/assets/og-benchmark-ai-search-2026.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://brand.shipbastion.com/assets/og-benchmark-ai-search-2026.png" />
+  <link rel="stylesheet" href="../compare/compare.css" />
+  <style>
+    pre.code{background:#0f172a;color:#e2e8f0;border:1px solid #1e293b;border-radius:10px;padding:16px;overflow-x:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:12px 0 0}
+    pre.code code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+    .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 26px}
+    @media(max-width:760px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+    .stat-box{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px;box-shadow:var(--sh-sm)}
+    .stat-num{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+    .stat-lbl{font-size:12.5px;color:var(--mut);margin-top:5px;font-weight:600}
+    .toc{background:var(--bg-sub);border:1px solid var(--bd);border-radius:12px;padding:16px 20px;margin:18px 0 26px}
+    .toc ol{margin:8px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 20px;font-size:13.5px}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Launch Audit Reports", "item": "https://zcoldwater.github.io/launch-audit-reports/"},
+          {"@type": "ListItem", "position": 2, "name": "llms.txt & AI Crawler Guide (2026)", "item": "https://zcoldwater.github.io/launch-audit-reports/llms-txt-and-ai-crawler-guide-2026/"}
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "How to Configure /llms.txt, OAI-SearchBot, and PerplexityBot for SaaS Apps in 2026 (Plus Fixing SPA Soft-404s)",
+        "description": "Production 2026 technical guide to Generative Engine Optimization (GEO) for SaaS: configuring robots.txt for AI search vs. training crawlers, authoring /llms.txt, eliminating SPA HTML soft-404s, adding Schema.org JSON-LD, and verifying with curl and CI/CD.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "author": {"@type": "Organization", "name": "ShipBastion Engineering"},
+        "publisher": {"@type": "Organization", "name": "ShipBastion", "url": "https://shipbastion.com"},
+        "mainEntityOfPage": "https://zcoldwater.github.io/launch-audit-reports/llms-txt-and-ai-crawler-guide-2026/",
+        "proficiencyLevel": "Intermediate"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between OAI-SearchBot, ChatGPT-User, and GPTBot in robots.txt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OAI-SearchBot indexes pages so your SaaS can be surfaced and linked in ChatGPT Search answers. ChatGPT-User fetches pages on demand when a user asks ChatGPT to inspect a URL. GPTBot crawls content for OpenAI model pre-training. You can explicitly Allow OAI-SearchBot and ChatGPT-User while Disallowing GPTBot if you want ChatGPT Search referral traffic without contributing pages to training corpora."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is an SPA soft-404 trap on /llms.txt and how do I detect it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Single-Page Application frameworks hosted on Vercel, Netlify, or Cloudflare Pages often rewrite every unknown path (/(.*) -> /index.html) with HTTP 200 OK and Content-Type: text/html. In our N=100 Show HN audit, 8% of apps returned their React/Vite HTML shell at /llms.txt with HTTP 200 instead of genuine Markdown or a true HTTP 404. Test with curl -i https://yourdomain.com/llms.txt and confirm Content-Type is text/markdown or text/plain and the body begins with a Markdown # heading, never <!doctype html>."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What Content-Type header should /llms.txt return?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Serve /llms.txt as text/markdown; charset=utf-8 (or text/plain; charset=utf-8) with HTTP 200 OK and a reasonable Cache-Control header such as public, max-age=3600. Never return text/html."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need both /llms.txt and /llms-full.txt for a SaaS app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "/llms.txt is a concise curated index (typically 30 to 120 lines) linking to your docs, pricing, API reference, and comparison pages so retrieval agents can route cleanly. /llms-full.txt is an optional single-file Markdown compilation of your core documentation for tools that ingest full reference context in one fetch. Start with a crisp, accurate /llms.txt first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will blocking GPTBot or ClaudeBot hurt my rankings in ChatGPT Search or Perplexity?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Blocking GPTBot (training) does not block OAI-SearchBot (ChatGPT Search), and blocking training bots does not block PerplexityBot. However, overly broad Disallow rules or Cloudflare Bot Fight Mode challenges frequently block OAI-SearchBot and PerplexityBot unintentionally. Always verify live responses with curl and check WAF logs for 403/429 responses to AI search user agents."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I continuously verify /llms.txt, robots.txt AI crawlers, and JSON-LD in CI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Add uses: zColdWater/shipbastion-action@v1 to your GitHub Actions workflow, connect the remote MCP server at https://api.shipbastion.com/mcp from Cursor or Claude Code, or run an instant free check at https://shipbastion.com."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="top"><div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="mark">SB</span><span>ShipBastion Engineering Guides</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html">Benchmark Hub</a>
+      <a href="../vibe-coding-security-checklist-2026/">Vibe Security</a>
+      <a href="../indie-launch-benchmark-2026/">Show HN Study (N=100)</a>
+      <a href="../dmarc-spf-dkim-saas-guide-2026/">DMARC p=reject</a>
+      <a href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">GitHub Action</a>
+      <a class="btn btn-pri btn-sm" href="https://shipbastion.com" target="_blank" rel="noopener">Free Live Audit &rarr;</a>
+    </nav>
+  </div></header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">Launch Audit Reports</a> / 2026 Pillar Reference Guide</div>
+      <span class="eyebrow">AI Search &amp; GEO Engineering &middot; Updated December 2026</span>
+      <h1>How to Configure <code>/llms.txt</code>, <code>OAI-SearchBot</code>, and <code>PerplexityBot</code> for SaaS Apps in 2026 (Plus Fixing SPA Soft-404s)</h1>
+      <p class="lead">
+        AI search referrals convert at a multiple of generic organic clicks because users arrive with exact solution intent. This reference covers the exact <code>robots.txt</code> bot split, production <code>/llms.txt</code> templates, fixing SPA catch-all HTML soft-404s on Vercel/Netlify/Cloudflare/Nginx, Schema.org JSON-LD, and terminal <code>curl</code> verification.
+      </p>
+      <div class="hero-acts">
+        <a class="btn btn-pri" href="https://shipbastion.com" target="_blank" rel="noopener">Audit Your Site's AI Search Readiness &rarr;</a>
+        <a class="btn btn-dark" href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">Add GitHub Action (@v1)</a>
+        <a class="btn" href="#curl-verify">Jump to curl Verification Script</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <article>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--ok-fg)">71.1%</div>
+          <div class="stat-lbl">Top 228 SaaS Domains Publishing <code>/llms.txt</code></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--brand)">36%</div>
+          <div class="stat-lbl">Show HN Launches With Genuine <code>/llms.txt</code> (N=100)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--bad-fg)">8%</div>
+          <div class="stat-lbl">Show HN Apps Hit by SPA Soft-404 on <code>/llms.txt</code></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--warn-fg)">55%</div>
+          <div class="stat-lbl">Show HN Launches Missing JSON-LD Schema</div>
+        </div>
+      </div>
+
+      <div class="scope-box">
+        <strong>Why Technical Crawlability Beats Keyword Stuffing:</strong> Unlike legacy search bots that execute full headless Chromium passes on every page, live AI retrieval agents (<code>OAI-SearchBot</code>, <code>ChatGPT-User</code>, <code>PerplexityBot</code>, <code>Claude-SearchBot</code>) operate under tight latency budgets. They prefer fast static HTML, clean Markdown at <code>/llms.txt</code>, valid XML sitemaps, and explicit Schema.org JSON-LD — and silently skip domains gated behind JS-only shells or accidental WAF blocks.
+      </div>
+
+      <nav class="toc" aria-label="Table of Contents">
+        <strong>In this guide:</strong>
+        <ol>
+          <li><a href="#bot-matrix">2026 AI Search vs. Training Crawler Matrix</a></li>
+          <li><a href="#robots-templates">Copy-Paste <code>robots.txt</code> Policies</a></li>
+          <li><a href="#llms-txt-spec">Writing a High-Citation <code>/llms.txt</code> + Next.js Route</a></li>
+          <li><a href="#spa-soft-404">Fixing the SPA Soft-404 Trap (Vercel, Netlify, Cloudflare, Nginx)</a></li>
+          <li><a href="#json-ld">Schema.org <code>SoftwareApplication</code> + <code>FAQPage</code> JSON-LD</a></li>
+          <li><a href="#curl-verify">Exact <code>curl</code> Verification Script</a></li>
+          <li><a href="#automation">CI/CD &amp; MCP Continuous GEO Verification</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="bot-matrix">1. 2026 AI Crawler Matrix: Search Citations vs. Model Training</h2>
+      <div class="prose">
+        <p>
+          The single most costly mistake SaaS teams make in 2026 is copying a blanket "block AI" snippet from 2023 that inadvertently blocks live search retrieval bots alongside training scrapers. Separate the two classes cleanly:
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>User-Agent Token</th>
+              <th>Operator</th>
+              <th>Purpose</th>
+              <th>Recommended SaaS Setting</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>OAI-SearchBot</code></td>
+              <td>OpenAI</td>
+              <td>Indexes pages for <strong>ChatGPT Search</strong> citations &amp; referral links</td>
+              <td><span class="pill p-ok">Allow: /</span></td>
+            </tr>
+            <tr>
+              <td><code>ChatGPT-User</code></td>
+              <td>OpenAI</td>
+              <td>Live user-initiated page fetches inside ChatGPT</td>
+              <td><span class="pill p-ok">Allow: /</span></td>
+            </tr>
+            <tr>
+              <td><code>PerplexityBot</code></td>
+              <td>Perplexity</td>
+              <td>Indexes pages for <strong>Perplexity</strong> live answers &amp; citations</td>
+              <td><span class="pill p-ok">Allow: /</span></td>
+            </tr>
+            <tr>
+              <td><code>Perplexity-User</code></td>
+              <td>Perplexity</td>
+              <td>On-demand fetches triggered by user queries</td>
+              <td><span class="pill p-ok">Allow: /</span></td>
+            </tr>
+            <tr>
+              <td><code>Claude-SearchBot</code> / <code>Claude-User</code></td>
+              <td>Anthropic</td>
+              <td>Live search indexing &amp; user-requested fetches in Claude</td>
+              <td><span class="pill p-ok">Allow: /</span></td>
+            </tr>
+            <tr>
+              <td><code>Googlebot</code> / <code>Bingbot</code></td>
+              <td>Google / Microsoft</td>
+              <td>Core search index (also feeds AI Overviews &amp; Copilot)</td>
+              <td><span class="pill p-ok">Allow: /</span></td>
+            </tr>
+            <tr>
+              <td><code>GPTBot</code></td>
+              <td>OpenAI</td>
+              <td>Foundation model training corpus</td>
+              <td><span class="pill p-neutral">Optional (Allow or Disallow)</span></td>
+            </tr>
+            <tr>
+              <td><code>ClaudeBot</code></td>
+              <td>Anthropic</td>
+              <td>Model training &amp; general web crawl</td>
+              <td><span class="pill p-neutral">Optional (Allow or Disallow)</span></td>
+            </tr>
+            <tr>
+              <td><code>Google-Extended</code></td>
+              <td>Google</td>
+              <td>Gemini / Vertex training opt-out control (does not block Google Search)</td>
+              <td><span class="pill p-neutral">Optional (Allow or Disallow)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="robots-templates">2. Copy-Paste <code>robots.txt</code> Policies</h2>
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0">
+          <h3>Option A — Maximum AI Search &amp; Docs Discovery (Recommended for DevTools / SaaS)</h3>
+          <pre class="code"><code>User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /settings/
+
+# Explicit AI Search Retrieval Bots
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Model Training Bots
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://yourdomain.com/sitemap.xml</code></pre>
+        </div>
+
+        <div class="card" style="margin-bottom:0">
+          <h3>Option B — Allow AI Search Referrals, Opt Out of Model Training</h3>
+          <pre class="code"><code>User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /app/
+
+# Keep live search citations &amp; referrals open
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Opt out of pre-training crawlers only
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://yourdomain.com/sitemap.xml</code></pre>
+        </div>
+      </div>
+
+      <h2 id="llms-txt-spec">3. Authoring a High-Citation <code>/llms.txt</code> (Template + Next.js Route)</h2>
+      <div class="prose">
+        <p>
+          An effective <code>/llms.txt</code> follows the <a href="https://llmstxt.org" target="_blank" rel="noopener">llmstxt.org</a> Markdown structure: one H1 title, one dense blockquote stating exactly what the product does, who it is for, and key pricing/deployment facts, followed by H2 sections of canonical Markdown links with factual one-line descriptions. Avoid hype adjectives — answer engines quote concrete capabilities, pricing tiers, limits, and integrations.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Production SaaS <code>public/llms.txt</code> Template</h3>
+        <pre class="code"><code># AcmePulse
+
+&gt; Real-time uptime monitoring, OpenTelemetry trace alerting, and status pages for Next.js and Kubernetes teams. Free tier covers 10 monitors; Pro starts at $19/month with 30-second global checks and Slack/PagerDuty escalation.
+
+## Product &amp; Pricing
+- [Homepage](https://acmepulse.com/): Product overview, supported regions, and live status demo.
+- [Pricing](https://acmepulse.com/pricing): Free, Pro ($19/mo), and Team ($79/mo) limits, retention windows, and SLA details.
+- [Security &amp; Compliance](https://acmepulse.com/security): SOC 2 Type II status, data residency regions, and encryption specs.
+
+## Developer Documentation
+- [Quickstart Guide](https://acmepulse.com/docs/quickstart): Deploy your first synthetic monitor in under 3 minutes.
+- [REST API Reference](https://acmepulse.com/docs/api): OpenAPI 3.1 endpoints, Bearer token auth, and webhook payloads.
+- [GitHub Action Integration](https://acmepulse.com/docs/github-action): Annotate deploys and pause alerts during migrations.
+- [Full Markdown Reference](https://acmepulse.com/llms-full.txt): Single-file complete docs export for LLM ingestion.
+
+## Comparisons &amp; Guides
+- [AcmePulse vs. BetterStack](https://acmepulse.com/compare/betterstack): Objective feature, alert latency, and pricing comparison.
+- [Kubernetes Readiness Probe Guide](https://acmepulse.com/guides/k8s-probes): Copy-paste liveness and readiness YAML specs.</code></pre>
+      </div>
+
+      <div class="card">
+        <h3>Next.js App Router — Serve <code>/llms.txt</code> With Explicit <code>text/markdown</code> Header</h3>
+        <p class="mut" style="margin:0;font-size:13.5px">Either place a static file at <code>public/llms.txt</code> (simplest) or use <code>app/llms.txt/route.ts</code> when you want explicit <code>text/markdown; charset=utf-8</code> headers and dynamic content:</p>
+        <pre class="code"><code>// app/llms.txt/route.ts
+import { NextResponse } from 'next/server';
+
+export const revalidate = 3600;
+
+const LLMS_TXT = `# YourSaaS
+
+&gt; Concise one-paragraph summary of what YourSaaS does, core architecture, and transparent pricing.
+
+## Documentation
+- [Quickstart](https://yourdomain.com/docs/quickstart): 5-minute setup guide.
+- [API Reference](https://yourdomain.com/docs/api): Endpoints, auth, and rate limits.
+`;
+
+export function GET() {
+  return new NextResponse(LLMS_TXT, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/markdown; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600, s-maxage=86400',
+    },
+  });
+}</code></pre>
+      </div>
+
+      <h2 id="spa-soft-404">4. Fixing the SPA Soft-404 Trap (Why 8% of Apps Serve HTML at <code>/llms.txt</code>)</h2>
+      <div class="prose">
+        <p>
+          In our <a href="../indie-launch-benchmark-2026/">N=100 Show HN audit</a>, <strong>8% of live apps returned HTTP 200 OK with <code>&lt;!doctype html&gt;&lt;div id="root"&gt;&lt;/div&gt;</code></strong> when requesting <code>/llms.txt</code>, and 4% did the exact same thing on <code>/robots.txt</code> and <code>/sitemap.xml</code>. This happens whenever a Vite/React/Vue SPA uses a greedy catch-all rewrite to <code>/index.html</code>. Crawlers see HTTP 200, parse garbage HTML instead of Markdown or XML, and drop your site's machine-readable metadata.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Fix A — Vercel (<code>vercel.json</code>): Exclude Well-Known &amp; Static Files From SPA Rewrite</h3>
+        <pre class="code"><code>{
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|llms\\.txt$|llms-full\\.txt$|robots\\.txt$|sitemap\\.xml$|\\.well-known/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(llms|llms-full)\\.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
+  ]
+}</code></pre>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0">
+          <h3>Fix B — Netlify &amp; Cloudflare Pages (<code>public/_redirects</code>)</h3>
+          <p class="mut" style="margin:0 0 8px;font-size:13px">Never use <code>200!</code> (forced shadow). Without <code>!</code>, real files in <code>public/</code> win first; also explicitly pass through machine files or return real 404s for missing <code>.txt</code>/<code>.xml</code>:</p>
+          <pre class="code"><code>/llms.txt        /llms.txt        200
+/llms-full.txt   /llms-full.txt   200
+/robots.txt      /robots.txt      200
+/sitemap.xml     /sitemap.xml     200
+/*               /index.html      200</code></pre>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <h3>Fix C — Nginx (Self-Hosted SPA)</h3>
+          <p class="mut" style="margin:0 0 8px;font-size:13px">Serve exact machine endpoints with <code>=404</code> fallback instead of falling through to <code>/index.html</code>:</p>
+          <pre class="code"><code>location ~* ^/(llms|llms-full)\.txt$ {
+    default_type "text/markdown; charset=utf-8";
+    try_files $uri =404;
+}
+
+location ~* ^/(robots\.txt|sitemap\.xml)$ {
+    try_files $uri =404;
+}
+
+location / {
+    try_files $uri $uri/ /index.html;
+}</code></pre>
+        </div>
+      </div>
+
+      <h2 id="json-ld">5. Schema.org Entity Graph JSON-LD for AI Answer Engines</h2>
+      <div class="card">
+        <p style="margin:0 0 8px;color:var(--ink2);font-size:14px">Embed a single clean <code>@graph</code> block in your landing page's <code>&lt;head&gt;</code> so search and answer engines read unambiguous product category, pricing, and organization facts without guessing from client-rendered DOM:</p>
+        <pre class="code"><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://yourdomain.com/#org",
+      "name": "YourSaaS",
+      "url": "https://yourdomain.com",
+      "sameAs": [
+        "https://github.com/yourorg",
+        "https://x.com/yourhandle"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "YourSaaS",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "url": "https://yourdomain.com",
+      "description": "One-sentence factual description of what YourSaaS does.",
+      "publisher": { "@id": "https://yourdomain.com/#org" },
+      "offers": {
+        "@type": "Offer",
+        "price": "19",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+&lt;/script&gt;</code></pre>
+      </div>
+
+      <h2 id="curl-verify">6. Exact <code>curl</code> Verification Script (Detect Soft-404s &amp; Bot Blocks)</h2>
+      <div class="card">
+        <pre class="code"><code>#!/usr/bin/env bash
+set -euo pipefail
+DOMAIN="${1:?Usage: $0 yourdomain.com}"
+
+echo "=== 1. Verify /llms.txt is real Markdown (not HTML soft-404) ==="
+curl -sSI --max-time 8 "https://$DOMAIN/llms.txt" | grep -iE "^(HTTP/|content-type:|cache-control:)"
+FIRST_LINE=$(curl -sSL --max-time 8 "https://$DOMAIN/llms.txt" | head -n 1)
+echo "First line: $FIRST_LINE"
+if echo "$FIRST_LINE" | grep -qiE "(&lt;!doctype|&lt;html)"; then
+  echo "FAIL: /llms.txt returned HTML (SPA soft-404 trap)!"
+  exit 1
+fi
+
+echo "=== 2. Simulate OAI-SearchBot &amp; PerplexityBot Fetches ==="
+for ua in "OAI-SearchBot/1.0" "PerplexityBot/1.0" "Claude-SearchBot/1.0"; do
+  CODE=$(curl -sS -o /dev/null -w "%{http_code}" -A "$ua" --max-time 8 "https://$DOMAIN/")
+  printf "%-22s -> HTTP %s\n" "$ua" "$CODE"
+done
+
+echo "=== 3. Check robots.txt &amp; sitemap.xml Content-Type ==="
+for path in /robots.txt /sitemap.xml; do
+  printf "%-14s -> " "$path"
+  curl -sS -o /dev/null -w "HTTP %{http_code} (%{content_type}, %{size_download}B)\n" --max-time 8 "https://$DOMAIN$path"
+done
+
+echo "=== 4. Verify JSON-LD Presence in Raw HTML (No JS Execution) ==="
+curl -sSL --max-time 10 "https://$DOMAIN/" | grep -ci 'application/ld+json' | xargs -I{} echo "JSON-LD script blocks found: {}"</code></pre>
+      </div>
+
+      <h2 id="automation">7. Continuous GEO Monitoring via GitHub Actions &amp; MCP</h2>
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0">
+          <h3>ShipBastion GitHub Action (<code>@v1</code>)</h3>
+          <p class="mut" style="margin:0 0 8px;font-size:13.5px">Catch accidental <code>robots.txt</code> disallows, broken <code>/llms.txt</code> rewrites, or missing JSON-LD on every deploy using <a href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener"><code>zColdWater/shipbastion-action@v1</code></a>:</p>
+          <pre class="code"><code>- name: Audit AI Search, Security &amp; Email DNS
+  uses: zColdWater/shipbastion-action@v1
+  with:
+    url: https://yourdomain.com
+    fail-below-grade: C</code></pre>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <h3>ShipBastion Remote MCP Server</h3>
+          <p class="mut" style="margin:0 0 8px;font-size:13.5px">Invoke <code>audit_ai_search_visibility</code> straight from Cursor, Claude Code, or Codex via <code>https://api.shipbastion.com/mcp</code>:</p>
+          <pre class="code"><code>{
+  "mcpServers": {
+    "shipbastion": {
+      "url": "https://api.shipbastion.com/mcp"
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="cta-panel">
+        <div style="max-width:650px">
+          <h3 style="margin:0 0 6px;font-size:18px">Test Your Domain's Live AI Search, Security &amp; Email Posture</h3>
+          <p style="margin:0;color:var(--ink2);font-size:14px">Run an instant passive audit across <code>/llms.txt</code>, 10 AI crawlers, Schema.org JSON-LD, TLS/CSP security headers, and SPF/DKIM/DMARC with zero signup at <a href="https://shipbastion.com" target="_blank" rel="noopener"><strong>shipbastion.com</strong></a>.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-pri" href="https://shipbastion.com" target="_blank" rel="noopener">Run Free Live Scan &rarr;</a>
+          <a class="btn" href="https://cite.shipbastion.com/generator" target="_blank" rel="noopener">Free /llms.txt Generator</a>
+        </div>
+      </div>
+
+      <h2 id="faq">8. Frequently Asked Questions</h2>
+      <details class="faq" open>
+        <summary>What is the difference between <code>OAI-SearchBot</code>, <code>ChatGPT-User</code>, and <code>GPTBot</code>?</summary>
+        <p><code>OAI-SearchBot</code> indexes your site for ChatGPT Search citations and outbound referral links. <code>ChatGPT-User</code> fetches a page in real time when a user asks ChatGPT to read it. <code>GPTBot</code> collects data for model training. Allowing <code>OAI-SearchBot</code> and <code>ChatGPT-User</code> while optionally disallowing <code>GPTBot</code> preserves ChatGPT Search traffic without opting into training.</p>
+      </details>
+      <details class="faq" open>
+        <summary>How do I know if my SPA has a soft-404 bug on <code>/llms.txt</code>?</summary>
+        <p>Run <code>curl -i https://yourdomain.com/llms.txt</code>. If the status is <code>200 OK</code> but <code>Content-Type</code> is <code>text/html</code> and the body starts with <code>&lt;!doctype html&gt;</code>, your SPA catch-all rewrite is shadowing <code>/llms.txt</code>. Exclude <code>llms.txt</code>, <code>robots.txt</code>, and <code>sitemap.xml</code> from your rewrite rule using the Vercel, Netlify, or Nginx snippets in Section 4.</p>
+      </details>
+      <details class="faq" open>
+        <summary>What <code>Content-Type</code> header should <code>/llms.txt</code> return?</summary>
+        <p>Return <code>text/markdown; charset=utf-8</code> (preferred) or <code>text/plain; charset=utf-8</code> with HTTP <code>200 OK</code>. Never serve <code>/llms.txt</code> with <code>text/html</code>.</p>
+      </details>
+      <details class="faq" open>
+        <summary>Does Cloudflare Bot Fight Mode accidentally block ChatGPT Search or Perplexity?</summary>
+        <p>Yes, aggressive WAF / Bot Fight Mode rules or "Block AI Bots" toggles frequently challenge or return HTTP 403 to <code>OAI-SearchBot</code> and <code>PerplexityBot</code>. Test with the user-agent <code>curl</code> loop in Section 6 and review Cloudflare Security Events to confirm search retrieval bots receive HTTP 200.</p>
+      </details>
+      <details class="faq" open>
+        <summary>Do I need both <code>/llms.txt</code> and <code>/llms-full.txt</code>?</summary>
+        <p>Start with a crisp, accurate <code>/llms.txt</code> index (under ~120 lines) linking to your docs, pricing, and key comparison pages. Add <code>/llms-full.txt</code> when you have technical documentation or API specs that developer agents benefit from reading in a single request.</p>
+      </details>
+      <details class="faq" open>
+        <summary>How can I verify that AI search bots can read my site before every release?</summary>
+        <p>Use <a href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener"><code>zColdWater/shipbastion-action@v1</code></a> in GitHub Actions or call <code>https://api.shipbastion.com/mcp</code> directly from your AI coding assistant to check <code>/llms.txt</code>, <code>robots.txt</code> rules, JSON-LD, security headers, and DMARC in one pass.</p>
+      </details>
+    </article>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap ft-row">
+      <div>&copy; 2026 ShipBastion &middot; Open Launch Readiness Benchmarks &amp; Reference Guides</div>
+      <div class="ft-links">
+        <a href="../index.html">Hub</a>
+        <a href="../indie-launch-benchmark-2026/">Show HN Study</a>
+        <a href="../vibe-coding-security-checklist-2026/">Vibe Security Checklist</a>
+        <a href="../dmarc-spf-dkim-saas-guide-2026/">DMARC Guide</a>
+        <a href="https://shipbastion.com" target="_blank" rel="noopener">ShipBastion</a>
+        <a href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">GitHub Action</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
