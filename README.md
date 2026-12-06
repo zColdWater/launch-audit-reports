@@ -30,8 +30,9 @@ OmniForge · Agent Arena Studio — `agentarenastudio@proton.me` · [@agentarena
 
 ## 2026 Evergreen Engineering Pillar Guides & Show HN Benchmark
 
+- [Cursor + Lovable + Supabase Pre-Launch Security Checklist (2026)](./cursor-lovable-supabase-pre-launch-security-checklist-2026.md) ([HTML Edition](https://zcoldwater.github.io/launch-audit-reports/cursor-lovable-supabase-pre-launch-security-checklist-2026/)) — 5-in-1 PostgreSQL RLS/`security_invoker`/Storage/Realtime SQL audit, `curl` JS secret & `.js.map` probes, Supabase-safe CSP, custom SMTP DMARC `dig` checks & `.cursor/rules`
 - [The 2026 Vibe-Coding Security Checklist: Supabase RLS, Frontend API Keys & CSP](https://zcoldwater.github.io/launch-audit-reports/vibe-coding-security-checklist-2026/)
 - [How to Configure `/llms.txt`, `OAI-SearchBot`, and `PerplexityBot` for SaaS Apps in 2026 (Plus Fixing SPA Soft-404s)](https://zcoldwater.github.io/launch-audit-reports/llms-txt-and-ai-crawler-guide-2026/)
 - [Moving SaaS Email from DMARC `p=none` to `p=reject` Without Breaking Resend, Postmark, or Google Workspace](https://zcoldwater.github.io/launch-audit-reports/dmarc-spf-dkim-saas-guide-2026/)
 - [2026 Indie App Launch Readiness Benchmark (N = 100 Live Show HN Apps)](https://zcoldwater.github.io/launch-audit-reports/indie-launch-benchmark-2026/) ([raw aggregate JSON](./indie-launch-benchmark-2026/benchmark_summary.json))
-- **Automate in CI/CD:** [zColdWater/shipbastion-action@v1](https://github.com/zColdWater/shipbastion-action) · **Web Scanner:** [https://shipbastion.com](https://shipbastion.com) · **Remote MCP:** `https://api.shipbastion.com/mcp`
+- **Automate in CI/CD:** [zColdWater/shipbastion-action@v1](https://github.com/zColdWater/shipbastion-action) · **MCP Server:** [zColdWater/shipbastion-mcp](https://github.com/zColdWater/shipbastion-mcp) (`https://api.shipbastion.com/mcp`) · **Web Scanner:** [https://shipbastion.com](https://shipbastion.com) · **60s Demo:** [YouTube Short](https://youtube.com/shorts/E04E_xEnZP0)
