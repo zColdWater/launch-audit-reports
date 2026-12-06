@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Google Merchant Center Misrepresentation Suspension Checklist (2026): 18 Read-Only Storefront Checks Before You Request a Review</title>
+  <meta name="description" content="Merchant-tested 18-point Google Merchant Center misrepresentation pre-appeal checklist (2026): shipping & return contradictions, physical address & business identity, Product JSON-LD price parity, 500x500 px images, fake urgency & perpetual discounts, plus copy-paste curl + jq self-audit commands." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://zcoldwater.github.io/launch-audit-reports/google-merchant-center-misrepresentation-checklist-2026/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Google Merchant Center Misrepresentation Suspension Checklist (2026): 18 Read-Only Storefront Checks" />
+  <meta property="og:description" content="18 merchant-tested read-only storefront checks before you request a GMC review: shipping/return parity, JSON-LD price & stock checks, physical address & payment signals, 500px image deadline, plus curl + jq audit scripts." />
+  <meta property="og:url" content="https://zcoldwater.github.io/launch-audit-reports/google-merchant-center-misrepresentation-checklist-2026/" />
+  <meta property="og:image" content="https://brand.shipbastion.com/assets/og-benchmark-infra-hub-2026.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://brand.shipbastion.com/assets/og-benchmark-infra-hub-2026.png" />
+  <link rel="stylesheet" href="../compare/compare.css" />
+  <style>
+    pre.code{background:#0f172a;color:#e2e8f0;border:1px solid #1e293b;border-radius:10px;padding:16px;overflow-x:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:12px 0 0}
+    pre.code code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+    .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 26px}
+    @media(max-width:760px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+    .stat-box{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px;box-shadow:var(--sh-sm)}
+    .stat-num{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+    .stat-lbl{font-size:12.5px;color:var(--mut);margin-top:5px;font-weight:600}
+    .toc{background:var(--bg-sub);border:1px solid var(--bd);border-radius:12px;padding:16px 20px;margin:18px 0 26px}
+    .toc ol{margin:8px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 20px;font-size:13.5px}
+    .callout{background:var(--bg-sub);border:1px solid var(--bd);border-left:4px solid var(--brand);border-radius:10px;padding:14px 16px;margin:16px 0;font-size:14px;color:var(--ink2)}
+    .callout.ok{background:var(--ok-bg);border-color:var(--ok-bd);border-left-color:#059669;color:var(--ok-fg)}
+    .chk-list{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:12px}
+    .chk-list li{padding:15px 17px;background:#fff;border:1px solid var(--bd);border-radius:11px;box-shadow:var(--sh-sm)}
+    .chk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+    .chk-title{font-weight:800;font-size:15px;color:var(--ink)}
+    .chk-body{margin:0;color:var(--ink2);font-size:14px}
+    .chk-fix{margin:8px 0 0;padding:8px 11px;background:var(--bg-sub);border-radius:8px;font-size:13.5px;color:var(--ink2);border:1px solid var(--bd)}
+    .chk-fix strong{color:var(--ink)}
+    .mark-cv{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#047857,#059669);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+    .btn-cv{background:#047857;border-color:#047857;color:#fff;box-shadow:0 1px 2px rgba(4,120,87,.24)}
+    .btn-cv:hover{background:#065f46;border-color:#065f46;color:#fff}
+    .eyebrow-cv{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-fg)}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Launch Audit Reports", "item": "https://zcoldwater.github.io/launch-audit-reports/"},
+          {"@type": "ListItem", "position": 2, "name": "Google Merchant Center Misrepresentation Suspension Checklist (2026)", "item": "https://zcoldwater.github.io/launch-audit-reports/google-merchant-center-misrepresentation-checklist-2026/"}
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Google Merchant Center Misrepresentation Suspension Checklist (2026): 18 Read-Only Storefront Checks Before You Request a Review",
+        "description": "Concrete 18-point read-only storefront pre-audit checklist for Shopify, WooCommerce, and custom ecommerce stores fixing a Google Merchant Center Misrepresentation suspension, complete with curl + jq verification commands.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "author": {"@type": "Organization", "name": "CartVerdict & ShipBastion Engineering"},
+        "publisher": {"@type": "Organization", "name": "ShipBastion", "url": "https://shipbastion.com"},
+        "mainEntityOfPage": "https://zcoldwater.github.io/launch-audit-reports/google-merchant-center-misrepresentation-checklist-2026/",
+        "proficiencyLevel": "Intermediate",
+        "dependencies": "Shopify / WooCommerce / Custom Storefront, Google Merchant Center, curl, jq, dig"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are the most common storefront contradictions that cause a Google Merchant Center Misrepresentation suspension?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The six most frequent storefront triggers are: (1) free-shipping banners contradicting a shipping policy that says rates are calculated at checkout or sets a higher minimum, (2) mismatched return windows across footer badges, product pages, and /policies/refund-policy, (3) missing physical street addresses, PO boxes, shared virtual-office addresses, or free webmail support addresses that fail to match GMC Business Info, (4) broken 404 policy links, leftover template placeholder text, mixed-content http:// warnings, or missing pre-checkout payment icons, (5) schema.org/Product JSON-LD price, currency, or availability disagreeing with the visible DOM price or buy button, and (6) synthetic Math.random() urgency counters or 60%+ of a catalog permanently showing struck-through compare-at discounts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I check if my product page JSON-LD price and stock match what shoppers see?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fetch a live product URL with curl, extract every application/ld+json script block, and pipe it through jq to inspect offers.price, offers.priceCurrency, and offers.availability. Verify that the JSON-LD price and currency match the visible default variant price on the page, and that availability switches to OutOfStock whenever the buy button shows Sold Out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Google Merchant Center flag perpetual compare-at strikethrough prices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When 60% to 100% of a storefront's catalog permanently displays struck-through compare-at prices, the higher price is no longer a genuine recent selling price. Google treats inflated or perpetual reference discounts as deceptive pricing and a recurring factor in misrepresentation suspensions, especially after major sale seasons."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is Google Merchant Center's 500 x 500 px product image requirement and deadline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google began issuing Merchant Center warnings for product images smaller than 500 x 500 px in April 2026 ahead of mandatory enforcement on January 31, 2027. Main product images in both your feed and Product JSON-LD should be raster formats (JPEG, PNG, WebP, or GIF) measuring at least 500 x 500 px — never SVG or small resized thumbnails."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does CartVerdict require Shopify admin login or touch my checkout?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. CartVerdict runs a strictly read-only 18-check audit over your public storefront in about 15 seconds with zero login and no app install. It honors robots.txt and never logs in, adds items to cart, or touches checkout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do Shopify and WooCommerce order emails also need SPF, DKIM, and DMARC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When a store domain lacks a DMARC record or stays on p=none without proper SPF and DKIM alignment for Shopify, Klaviyo, or SMTP senders, order confirmations and shipping updates can land in Gmail or Yahoo spam folders — increasing customer disputes, refund inquiries, and poor post-purchase signals."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="top"><div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="mark-cv">CV</span><span>CartVerdict &middot; ShipBastion Guides</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html">Benchmark Hub</a>
+      <a href="../dmarc-spf-dkim-saas-guide-2026/">DMARC Guide</a>
+      <a href="../vibe-coding-security-checklist-2026/">Security Guide</a>
+      <a href="https://cartverdict.shipbastion.com/tools/image-500-check?utm_source=github_pages&amp;utm_medium=guide&amp;utm_campaign=gmc_checklist_2026" target="_blank" rel="noopener">500px Image Check</a>
+      <a class="btn btn-cv btn-sm" href="https://cartverdict.shipbastion.com/?utm_source=github_pages&amp;utm_medium=guide&amp;utm_campaign=gmc_checklist_2026" target="_blank" rel="noopener">Free 18-Check Audit &rarr;</a>
+    </nav>
+  </div></header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">Launch Audit Reports</a> / 2026 Google Merchant Center Misrepresentation Checklist</div>
+      <span class="eyebrow eyebrow-cv">Ecommerce Compliance Field Guide &middot; Updated December 2026</span>
+      <h1>Google Merchant Center Misrepresentation Suspension Checklist (2026): 18 Read-Only Storefront Checks Before You Request a Review</h1>
+      <p class="lead">
+        Google rarely tells you which exact banner, footer badge, policy page, or JSON-LD price triggered a Misrepresentation suspension. Run these <strong>18 read-only storefront checks</strong> — plus copy-paste <code>curl</code> + <code>jq</code> audits — <em>before</em> you burn a review slot and trigger an escalating cooldown.
+      </p>
+      <div class="hero-acts">
+        <a class="btn btn-cv" href="https://cartverdict.shipbastion.com/?utm_source=github_pages&amp;utm_medium=guide&amp;utm_campaign=gmc_checklist_2026" target="_blank" rel="noopener">Run Free 15s 18-Check Audit &rarr;</a>
+        <a class="btn btn-dark" href="#curl-audit">Copy <code>curl</code> + <code>jq</code> Audit Script</a>
+        <a class="btn" href="https://github.com/zColdWater/launch-audit-reports/blob/main/google-merchant-center-misrepresentation-checklist-2026.md" target="_blank" rel="noopener">View Markdown on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <article>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num" style="color:#047857">18 Checks</div>
+          <div class="stat-lbl">Automated Read-Only Signals</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--brand)">~15 sec</div>
+          <div class="stat-lbl">Zero Login &middot; Never Touches Checkout</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--warn-fg)">&ge; 500 px</div>
+          <div class="stat-lbl">Mandatory Image Rule (2027-01-31)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--bad-fg)">&lt; 60%</div>
+          <div class="stat-lbl">Max Safe Compare-At Discount Ratio</div>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="Table of Contents">
+        <strong>Jump directly to any section:</strong>
+        <ol>
+          <li><a href="#six-triggers">The 6 Highest-Frequency Suspension Triggers</a></li>
+          <li><a href="#phase-1">Phase 1: Pricing, Shipping &amp; Returns (Checks 1&ndash;4)</a></li>
+          <li><a href="#phase-2">Phase 2: Business Identity &amp; Footer Trust (Checks 5&ndash;9)</a></li>
+          <li><a href="#phase-3">Phase 3: Crawlers, HTTPS, Policies &amp; Images (Checks 10&ndash;14)</a></li>
+          <li><a href="#phase-4">Phase 4: Anti-Deception &amp; Mobile UX (Checks 15&ndash;18)</a></li>
+          <li><a href="#curl-audit">Copy-Paste <code>curl</code> + <code>jq</code> Self-Audit Commands</a></li>
+          <li><a href="#cartverdict">Automate All 18 Checks with CartVerdict</a></li>
+          <li><a href="#security-dmarc">Storefront Security &amp; Order Email DMARC</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="six-triggers">1. Why Stores Fail GMC Reviews: The 6 Highest-Frequency Contradictions</h2>
+      <p style="color:var(--ink2)">Google's automated policy classifiers and human reviewers crawl your <strong>public, unauthenticated HTML</strong> — comparing your announcement bar, footer, product pages, policy URLs, and <code>schema.org/Product</code> JSON-LD against each other and against your Merchant Center account settings. Fix all six classes of contradictions before clicking <em>Request review</em>:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Failure Mode</th>
+              <th>Real Storefront Contradiction</th>
+              <th>Severity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Shipping banner vs. policy</strong></td>
+              <td>Announcement bar says <em>&ldquo;Free Shipping on All Orders&rdquo;</em> while <code>/policies/shipping-policy</code> says <em>&ldquo;Shipping calculated at checkout&rdquo;</em> or <em>&ldquo;Free over $75&rdquo;</em>.</td>
+              <td><span class="pill p-bad">High</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. Return window mismatch</strong></td>
+              <td>Footer trust badge says <em>&ldquo;30-Day Easy Returns&rdquo;</em> while a product page accordion or <code>/policies/refund-policy</code> says <em>&ldquo;14 days&rdquo;</em>.</td>
+              <td><span class="pill p-bad">High</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. Weak or mismatched business identity</strong></td>
+              <td>Missing physical street address, PO box / shared registered-agent farm, free <code>@gmail.com</code> support inbox, or a policy naming a different LLC than your GMC Business Info.</td>
+              <td><span class="pill p-bad">High</span></td>
+            </tr>
+            <tr>
+              <td><strong>4. Broken / placeholder policy pages</strong></td>
+              <td>Footer policy links returning <code>404</code> or <code>#</code>, leftover <code>Lorem ipsum</code> / <code>[Insert Address]</code>, insecure <code>http://</code> mixed content, or zero accepted payment methods shown before checkout.</td>
+              <td><span class="pill p-bad">High</span></td>
+            </tr>
+            <tr>
+              <td><strong>5. Product JSON-LD vs. visible DOM</strong></td>
+              <td>Visible page shows <code>$49.00</code> or <em>Sold Out</em>, while <code>application/ld+json</code> outputs <code>59.00</code>, wrong <code>priceCurrency</code>, or hard-coded <code>InStock</code>.</td>
+              <td><span class="pill p-bad">High</span></td>
+            </tr>
+            <tr>
+              <td><strong>6. Synthetic urgency &amp; perpetual sales</strong></td>
+              <td><code>Math.random()</code> viewer counters, resetting fake countdown timers, or 60&ndash;100% of sampled products permanently showing struck-through compare-at discounts.</td>
+              <td><span class="pill p-warn">High / Med</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="phase-1">Phase 1: Pricing, Shipping &amp; Return Consistency (Checks 1&ndash;4)</h2>
+      <ul class="chk-list">
+        <li>
+          <div class="chk-head"><span class="chk-title">1. Shipping Policy Completeness &amp; Announcement-Bar Parity</span><span class="pill p-bad">High Impact</span></div>
+          <p class="chk-body">Announcement bars frequently advertise &ldquo;Free Shipping&rdquo; (or &ldquo;Free over $50&rdquo;) while <code>/policies/shipping-policy</code> still says &ldquo;Shipping charges calculated at checkout&rdquo;, lists a $75 minimum, or omits handling and transit days.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Publish a footer-linked shipping policy stating (a) handling/processing time, (b) delivery/transit time, (c) exact shipping costs or threshold, and (d) countries/regions shipped. Ensure banner, footer, policy, and <em>GMC &gt; Shipping &amp; returns</em> match verbatim.</div>
+        </li>
+        <li>
+          <div class="chk-head"><span class="chk-title">2. Return &amp; Refund Window Consistency</span><span class="pill p-bad">High Impact</span></div>
+          <p class="chk-body">Conflicting return periods across storefront surfaces (e.g., &ldquo;30 days&rdquo; in footer vs. &ldquo;14 days&rdquo; on product pages vs. silent or self-contradicting <code>/policies/refund-policy</code>) are one of the fastest automated misrepresentation flags.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Enforce one exact return window in days everywhere (banner, footer, PDP tabs, FAQ, refund policy, and GMC Return Policies). State return shipping payer, restocking fees ($0 if none), item condition rules, and refund processing timeline.</div>
+        </li>
+        <li>
+          <div class="chk-head"><span class="chk-title">3. <code>schema.org/Product</code> JSON-LD vs. Visible DOM Parity</span><span class="pill p-bad">High Impact</span></div>
+          <p class="chk-body">Google cross-checks your feed and <code>application/ld+json</code> <code>Product</code> markup against what shoppers see. Discount apps, currency switchers, or hard-coded <code>InStock</code> templates routinely cause price, <code>priceCurrency</code>, or availability drift.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Emit valid JSON-LD on every product page where <code>offers.price</code>, <code>offers.priceCurrency</code>, and <code>offers.availability</code> match the visible default variant price, currency, and Add-to-Cart / Sold-Out button state.</div>
+        </li>
+        <li>
+          <div class="chk-head"><span class="chk-title">4. Product Page Essentials (Visible Price &amp; Buy Button)</span><span class="pill p-bad">High Impact</span></div>
+          <p class="chk-body">Landing pages that hide pricing behind login gates or omit an unmistakable buy / availability action fail Google Shopping landing-page requirements.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Display a clear primary price with currency and a functional <em>Add to Cart / Buy Now</em> (or explicit <em>Sold Out</em>) button directly in the main product summary without requiring sign-in.</div>
+        </li>
+      </ul>
+
+      <h2 id="phase-2">Phase 2: Business Identity, Contact &amp; Footer Trust Signals (Checks 5&ndash;9)</h2>
+      <ul class="chk-list">
+        <li>
+          <div class="chk-head"><span class="chk-title">5. Physical Business Address Quality</span><span class="pill p-bad">High Impact</span></div>
+          <p class="chk-body">Missing physical addresses, PO-box-only listings, widely shared registered-agent / virtual-office farms, or leftover <code>123 Main St</code> placeholders fail merchant verifiability.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Publish your real physical street address (office, studio, or warehouse) in your footer, <code>/pages/contact</code>, and <code>/policies/contact-information</code>, matching <em>GMC &gt; Business info</em> character-for-character.</div>
+        </li>
+        <li>
+          <div class="chk-head"><span class="chk-title">6. Contact Completeness (Domain Email, Phone &amp; Support Hours)</span><span class="pill p-warn">Med / High</span></div>
+          <p class="chk-body">Relying solely on an anonymous form, using free webmail (<code>@gmail.com</code>, <code>@yahoo.com</code>, <code>@outlook.com</code>), or shipping placeholder numbers (<code>555-555-0199</code>) triggers low-trust reviews.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Link a dedicated Contact page (<code>HTTP 200</code>) containing a domain-matched email (<code>support@yourstore.com</code>), real phone number, and a working contact form / live chat or explicit support hours &amp; response SLA.</div>
+        </li>
+        <li>
+          <div class="chk-head"><span class="chk-title">7. Brand &amp; Legal-Name Consistency</span><span class="pill p-bad">High Impact</span></div>
+          <p class="chk-body">Cloned stores often leave an old store name in <code>/policies/privacy-policy</code>, a mismatched LLC in footer copyright, or conflicting <code>og:site_name</code> and JSON-LD <code>Organization.name</code>.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Use one consistent brand identity across homepage, header, footer, contact, about, and all policy pages. If operating under a parent LLC/Corp, state the DBA relationship explicitly (e.g., <em>&ldquo;BrandX, operated by ParentCo LLC&rdquo;</em>).</div>
+        </li>
+        <li>
+          <div class="chk-head"><span class="chk-title">8. Substantive About / Business Identity Page</span><span class="pill p-warn">Medium</span></div>
+          <p class="chk-body">Missing About pages or 25-word generic template stubs leave human reviewers unable to verify who operates the storefront.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Link an <em>About Us</em> page from header or footer with 100&ndash;250+ concrete words explaining who runs the store, where you operate, how products are sourced or made, and how orders ship.</div>
+        </li>
+        <li>
+          <div class="chk-head"><span class="chk-title">9. Footer Trust Signals &amp; Pre-Checkout Payment Methods</span><span class="pill p-warn">Medium</span></div>
+          <p class="chk-body">Missing Privacy Policy or Terms of Service links, hiding accepted payment methods until <code>/checkout</code>, or shipping dead footer social links (<code>#</code>, <code>instagram.com/</code>, or <code>@shopify</code>) degrades trust scoring.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Show Terms of Service, Privacy Policy, Shipping Policy, Refund Policy, and accurate accepted payment icons/text (Visa, Mastercard, Amex, PayPal, Apple Pay, Shop Pay) <em>before</em> checkout, and prune any unused or broken social links.</div>
+        </li>
+      </ul>
+
+      <h2 id="phase-3">Phase 3: Crawlability, HTTPS, Policy Links &amp; Images (Checks 10&ndash;14)</h2>
+      <ul class="chk-list">
+        <li>
+          <div class="chk-head"><span class="chk-title">10. Google Crawler Access in <code>robots.txt</code></span><span class="pill p-bad">Critical</span></div>
+          <p class="chk-body">Blocking <code>Googlebot</code>, <code>Storebot-Google</code>, <code>AdsBot-Google</code>, or <code>Googlebot-Image</code> — or leaving a Shopify <code>/password</code> lock active — prevents Google from verifying pricing, images, and policies.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Ensure <code>/robots.txt</code> returns <code>HTTP 200</code> (<code>text/plain</code>) and permits all four Google Shopping bots across homepage, <code>/products/*</code>, <code>/policies/*</code>, and product image CDNs.</div>
+        </li>
+        <li>
+          <div class="chk-head"><span class="chk-title">11. Full HTTPS, Mixed Content &amp; HTTP 200 on Every Policy Link</span><span class="pill p-bad">Critical / High</span></div>
+          <p class="chk-body">Missing <code>http://</code> &rarr; <code>https://</code> redirects, incomplete TLS chains, active <code>http://</code> scripts/styles/forms, or footer policy links returning <code>404</code> / <code>#</code> fail checkout &amp; policy verification.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Enforce <code>301</code> HTTPS redirects, eliminate every <code>http://</code> asset reference, and confirm every linked policy/contact URL resolves with <code>HTTP 200</code>.</div>
+        </li>
+        <li>
+          <div class="chk-head"><span class="chk-title">12. Zero Leftover Template or Placeholder Text</span><span class="pill p-bad">High Impact</span></div>
+          <p class="chk-body">Unedited <code>Lorem ipsum</code>, <code>[INSERT RETURN ADDRESS]</code>, <code>[LINK TO PRIVACY POLICY]</code>, or Shopify Dawn demo sections signal an unfinished or copy-pasted dropshipping storefront.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Search all live pages and legal policies for bracketed placeholders, demo copy, and <code>example.com</code> references and replace every single occurrence.</div>
+        </li>
+        <li>
+          <div class="chk-head"><span class="chk-title">13. Product Images &ge; 500 &times; 500 px (Mandatory Deadline: <code>2027-01-31</code>)</span><span class="pill p-bad">High Impact</span></div>
+          <p class="chk-body">Merchant Center began warning about sub-500px product images in April 2026 ahead of mandatory enforcement on <strong>January 31, 2027</strong>. Themes that output resized <code>?width=300</code> thumbnails in JSON-LD or use SVG main images fail this check.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Serve raster main product images (JPEG, PNG, WebP, GIF) at &ge; 500 &times; 500 px (800 &times; 800 px+ recommended, no watermarks/promo text) and point JSON-LD <code>Product.image</code> to full-resolution URLs. Test your store free with the <a href="https://cartverdict.shipbastion.com/tools/image-500-check?utm_source=github_pages&amp;utm_medium=guide&amp;utm_campaign=gmc_checklist_2026" target="_blank" rel="noopener">500px Image Checker</a>.</div>
+        </li>
+        <li>
+          <div class="chk-head"><span class="chk-title">14. No Off-Site Product Redirects or Marketplace Buy Links</span><span class="pill p-bad">High Impact</span></div>
+          <p class="chk-body">Redirecting product URLs to another domain, linking buy buttons to Amazon/Etsy/eBay/AliExpress, or pointing <code>rel="canonical"</code> to a third-party domain violates direct-checkout rules.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Keep product landing pages, canonical URLs, and checkout flows strictly on your verified Merchant Center domain.</div>
+        </li>
+      </ul>
+
+      <h2 id="phase-4">Phase 4: Anti-Deception Signals &amp; Mobile UX (Checks 15&ndash;18)</h2>
+      <ul class="chk-list">
+        <li>
+          <div class="chk-head"><span class="chk-title">15. Perpetual Compare-At / Strikethrough Discount Ratio</span><span class="pill p-bad">High Impact</span></div>
+          <p class="chk-body">When 60&ndash;100% of sampled products show struck-through compare-at prices (especially months after BFCM), the &ldquo;was&rdquo; price stops being a verifiable former price.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Keep compare-at pricing well below <strong>60%</strong> of your catalog and reserve strikethrough discounts for genuine, documented promotions. In Shopify: <em>Products &gt; Bulk edit &gt; Compare-at price</em> to clear stale reference prices.</div>
+        </li>
+        <li>
+          <div class="chk-head"><span class="chk-title">16. No Synthetic Urgency (Fake Viewers, Timers or Sales Pops)</span><span class="pill p-bad">High Impact</span></div>
+          <p class="chk-body">Scripts calling <code>Math.random()</code> to fabricate <em>&ldquo;24 people viewing right now&rdquo;</em>, static HTML viewer counts, perpetually resetting countdown timers, or fake <em>&ldquo;just purchased&rdquo;</em> pop-ups are explicit misrepresentation patterns.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Remove fake viewer, stock-scarcity, resetting countdown, and synthetic sales-pop apps. Show only real warehouse inventory and genuine dated sale end times.</div>
+        </li>
+        <li>
+          <div class="chk-head"><span class="chk-title">17. No Unsubstantiated Medical or &ldquo;Guaranteed Results&rdquo; Claims</span><span class="pill p-bad">High Impact</span></div>
+          <p class="chk-body">Phrases like <em>&ldquo;miracle cure&rdquo;</em>, <em>&ldquo;clinically proven&rdquo;</em> (without verifiable clinical citations), <em>&ldquo;FDA approved&rdquo;</em> on unregulated items, or <em>&ldquo;100% guaranteed results&rdquo;</em> trigger automated policy blocks.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Strip absolute medical, financial, or unverifiable claims from product descriptions, banners, and image text; stick to objective specifications and verifiable materials.</div>
+        </li>
+        <li>
+          <div class="chk-head"><span class="chk-title">18. Mobile Viewport &amp; No Content-Blocking Overlays</span><span class="pill p-warn">Med / High</span></div>
+          <p class="chk-body">Missing or fixed-width desktop viewports (<code>width=1024</code>) and immediate full-screen spin-wheel, newsletter, or age-gate modals obscure product pricing and buy controls for Google's mobile rendering bot.</p>
+          <div class="chk-fix"><strong>Pass criteria:</strong> Include <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> and ensure product title, image, price, and Add-to-Cart button render unobstructed on mobile first load.</div>
+        </li>
+      </ul>
+
+      <h2 id="curl-audit">Copy-Paste <code>curl</code> + <code>jq</code> Self-Audit Commands</h2>
+      <p style="color:var(--ink2)">Run these read-only terminal commands on macOS or Linux to inspect your live product structured data, policy HTTP status codes, mixed content, and <code>robots.txt</code> rules directly from the shell:</p>
+
+      <div class="card">
+        <h3>1) Inspect <code>application/ld+json</code> Product Price, Currency, Availability &amp; Main Image</h3>
+        <pre class="code"><code>PRODUCT_URL="https://yourstore.com/products/example-item"
+
+curl -sL -A "Mozilla/5.0 (compatible; StoreAudit/1.0)" "$PRODUCT_URL" \
+  | perl -0777 -ne 'while (/&lt;script\b[^&gt;]*type=["\x27]application\/ld\+json["\x27][^&gt;]*&gt;(.*?)&lt;\/script&gt;/gis) { print "$1\n" }' \
+  | jq -r '
+      .. | objects
+      | select((."@type"? // "" | tostring) | test("Product"))
+      | {
+          name,
+          image: (if (.image | type) == "array" then .image[0] else .image end),
+          offers: (
+            [ .offers | if type == "array" then .[] else . end ]
+            | map({
+                price: (.price // .lowPrice),
+                priceCurrency,
+                availability
+              })
+          )
+        }
+    '</code></pre>
+      </div>
+
+      <div class="card">
+        <h3>2) Verify HTTP &rarr; HTTPS Redirects, <code>/policies/*</code> HTTP 200 Status &amp; Mixed Content</h3>
+        <pre class="code"><code>DOMAIN="yourstore.com"
+
+echo "=== HTTP -&gt; HTTPS Redirect ==="
+curl -sI "http://${DOMAIN}/" | grep -iE '^(http/|location:)'
+
+echo "=== Policy &amp; Contact Page Status Codes (Expect 200) ==="
+for path in \
+  /policies/shipping-policy \
+  /policies/refund-policy \
+  /policies/privacy-policy \
+  /policies/terms-of-service \
+  /policies/contact-information \
+  /pages/contact \
+  /pages/about-us; do
+  res=$(curl -sL -o /dev/null -w "%{http_code} -&gt; %{url_effective}" "https://${DOMAIN}${path}")
+  printf "%-32s %s\n" "$path" "$res"
+done
+
+echo "=== Mixed-Content http:// Assets on Homepage ==="
+curl -sL "https://${DOMAIN}/" \
+  | grep -oiE '(src|href|action)=["\x27]http://[^"\x27 ]+' \
+  | grep -viE '(schema\.org|w3\.org|xmlns)' \
+  | sort -u | head -n 20</code></pre>
+      </div>
+
+      <div class="card">
+        <h3>3) Check <code>robots.txt</code> Google Shopping Crawlers &amp; Store Email DMARC</h3>
+        <pre class="code"><code>DOMAIN="yourstore.com"
+
+# Confirm robots.txt returns HTTP 200 and allows Googlebot / Storebot-Google / AdsBot-Google / Googlebot-Image
+curl -sD - "https://${DOMAIN}/robots.txt" | head -n 12
+curl -sL "https://${DOMAIN}/robots.txt" | grep -iE '^(user-agent|disallow|allow|crawl-delay):' | head -n 50
+
+# Confirm your store's order &amp; shipping emails have SPF + DMARC configured
+dig +short TXT "$DOMAIN" | grep -i "v=spf1"
+dig +short TXT "_dmarc.${DOMAIN}"</code></pre>
+      </div>
+
+      <h2 id="cartverdict">Automate All 18 Read-Only Checks in 15 Seconds</h2>
+      <div class="cta-panel">
+        <div style="max-width:640px">
+          <span class="pill p-ok" style="margin-bottom:8px">FREE &middot; ZERO LOGIN &middot; READ-ONLY</span>
+          <h3 style="margin:4px 0 8px;font-size:19px">Run a Free 15-Second 18-Check Storefront Audit with CartVerdict</h3>
+          <p style="margin:0;color:var(--ink2);font-size:14px">
+            Paste your store URL at <a href="https://cartverdict.shipbastion.com/?utm_source=github_pages&amp;utm_medium=guide&amp;utm_campaign=gmc_checklist_2026" target="_blank" rel="noopener"><strong>cartverdict.shipbastion.com</strong></a>. CartVerdict honors <code>robots.txt</code>, never logs in, and never touches cart or checkout — returning a risk score, exact page quotes for your top 3 findings, and concrete fix steps in ~15 seconds. Need full evidence quotes, daily drift alerts, and a timestamped <em>&ldquo;What We Fixed&rdquo;</em> change-log PDF for your GMC appeal? Optional paid plans start at <strong>$29/mo (Monitor, 1 store)</strong> and <strong>$49/mo (Pro, up to 3 stores)</strong>.
+          </p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-cv" href="https://cartverdict.shipbastion.com/?utm_source=github_pages&amp;utm_medium=guide&amp;utm_campaign=gmc_checklist_2026" target="_blank" rel="noopener">Run Free 18-Check Audit &rarr;</a>
+          <a class="btn" href="https://cartverdict.shipbastion.com/tools/image-500-check?utm_source=github_pages&amp;utm_medium=guide&amp;utm_campaign=gmc_checklist_2026" target="_blank" rel="noopener">Free 500px Image Check</a>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Independent software notice:</strong> CartVerdict is independent read-only audit software and is not affiliated with or endorsed by Google or Shopify. No tool can guarantee Google Merchant Center reinstatement — the goal is catching and documenting every verifiable storefront contradiction before you submit your review request.
+      </div>
+
+      <h2 id="security-dmarc">General Storefront Security &amp; Order Email Deliverability (DMARC)</h2>
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0">
+          <h3>Why Shopify &amp; WooCommerce Order Emails Fail DMARC</h3>
+          <p class="mut" style="margin:0 0 10px;font-size:13.5px;color:var(--ink2)">When a storefront domain lacks <code>_dmarc</code> or stays on <code>p=none</code>, order confirmations, tracking emails, and support replies frequently land in Gmail/Yahoo spam — causing unnecessary chargebacks and customer complaints. Follow our zero-downtime <a href="../dmarc-spf-dkim-saas-guide-2026/">2026 DMARC <code>p=none</code> to <code>p=reject</code> Playbook</a>.</p>
+          <a class="btn btn-sm" href="../dmarc-spf-dkim-saas-guide-2026/">Read DMARC Guide &rarr;</a>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <h3>Web Security &amp; Email Auth Benchmark (N = 100 Apps)</h3>
+          <p class="mut" style="margin:0 0 10px;font-size:13.5px;color:var(--ink2)">Need to harden HTTP security headers, check client JS bundles for leaked keys, and audit SPF/DKIM/DMARC across your domain? Explore our live empirical benchmark across 100 production apps at <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener"><strong>shipbastion.com/benchmarks/100-indie-apps</strong></a>.</p>
+          <a class="btn btn-pri btn-sm" href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener">View 100-App Benchmark &rarr;</a>
+        </div>
+      </div>
+
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <details class="faq" open>
+        <summary>What are the most common storefront contradictions that trigger a GMC Misrepresentation suspension?</summary>
+        <p>The six most common triggers are: (1) free-shipping banners contradicting a shipping policy that says rates are calculated at checkout or sets a higher threshold, (2) mismatched return windows between footer badges, product pages, and <code>/policies/refund-policy</code>, (3) missing physical street addresses, PO boxes, shared registered-agent offices, or free <code>@gmail.com</code> support emails that conflict with GMC Business Info, (4) broken <code>404</code> policy links, leftover template placeholder text, mixed-content <code>http://</code> warnings, or missing pre-checkout payment icons, (5) <code>schema.org/Product</code> JSON-LD price, currency, or availability disagreeing with the visible DOM price or buy button, and (6) synthetic <code>Math.random()</code> urgency counters or 60%+ of a catalog permanently showing struck-through compare-at discounts.</p>
+      </details>
+      <details class="faq" open>
+        <summary>How can I check if my product page JSON-LD price and stock match what shoppers see?</summary>
+        <p>Run the copy-paste <code>curl</code> + <code>jq</code> command in the section above against your live product URLs. Confirm that <code>offers.price</code> and <code>offers.priceCurrency</code> match the visible default variant price and currency, and that <code>offers.availability</code> outputs <code>OutOfStock</code> whenever the visible buy button displays <em>Sold Out</em>.</p>
+      </details>
+      <details class="faq" open>
+        <summary>Why does Google Merchant Center flag perpetual compare-at strikethrough prices?</summary>
+        <p>When 60% to 100% of your visible catalog permanently displays a struck-through compare-at price, the reference price is no longer a genuine former selling price. Google treats inflated or permanent sales as deceptive pricing and a frequent factor in misrepresentation reviews.</p>
+      </details>
+      <details class="faq" open>
+        <summary>What is Google's 500 &times; 500 px product image requirement and deadline?</summary>
+        <p>Google began issuing Merchant Center warnings for product images smaller than 500 &times; 500 px in April 2026 ahead of mandatory enforcement on <strong>January 31, 2027</strong>. Ensure every main product image in both your feed and <code>Product</code> JSON-LD is a raster image (JPEG, PNG, WebP, or GIF) measuring at least 500 &times; 500 px.</p>
+      </details>
+      <details class="faq" open>
+        <summary>Does CartVerdict require Shopify admin login or touch my checkout?</summary>
+        <p>No. CartVerdict runs a strictly read-only 18-check storefront audit over your public pages in ~15 seconds with zero login and zero app install. It honors <code>robots.txt</code> and never logs in, adds to cart, or touches checkout.</p>
+      </details>
+      <details class="faq" open>
+        <summary>Why should ecommerce stores also audit DMARC and HTTP security headers?</summary>
+        <p>Shopify and WooCommerce domains without proper SPF, DKIM, and DMARC alignment routinely see order confirmations and shipping updates filtered to spam, causing customer disputes and chargebacks. You can inspect general web security and email authentication standards in the <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener">ShipBastion 100-App Benchmark</a>.</p>
+      </details>
+    </article>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap ft-row">
+      <div>&copy; 2026 CartVerdict &amp; ShipBastion &middot; Open Launch Readiness Benchmarks &amp; Storefront Pre-Audit Guides</div>
+      <div class="ft-links">
+        <a href="../index.html">Benchmark Hub</a>
+        <a href="https://cartverdict.shipbastion.com/?utm_source=github_pages&amp;utm_medium=guide&amp;utm_campaign=gmc_checklist_2026" target="_blank" rel="noopener">CartVerdict</a>
+        <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener">100-App Benchmark</a>
+        <a href="../dmarc-spf-dkim-saas-guide-2026/">DMARC Guide</a>
+        <a href="../cursor-lovable-supabase-pre-launch-security-checklist-2026/">Supabase Security</a>
+        <a href="https://github.com/zColdWater/launch-audit-reports/blob/main/google-merchant-center-misrepresentation-checklist-2026.md" target="_blank" rel="noopener">Markdown Source</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
