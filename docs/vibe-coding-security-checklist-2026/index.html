@@ -47,7 +47,7 @@
         "headline": "The 2026 Vibe-Coding Security Checklist: Preventing Supabase RLS Exposure, Leaked Frontend API Keys & Missing CSP in Cursor, Lovable, and Bolt Apps",
         "description": "Engineering security checklist for AI-generated web apps built with Cursor, Lovable, Bolt, v0, Next.js, and Supabase — covering Row Level Security SQL, secret bundle hygiene, security headers, curl audits, and GitHub Actions automation.",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-05",
+        "dateModified": "2026-12-06",
         "author": {"@type": "Organization", "name": "ShipBastion Engineering"},
         "publisher": {"@type": "Organization", "name": "ShipBastion", "url": "https://shipbastion.com"},
         "mainEntityOfPage": "https://zcoldwater.github.io/launch-audit-reports/vibe-coding-security-checklist-2026/",
@@ -133,9 +133,11 @@
         AI coding workflows collapse time-to-deploy from weeks to an afternoon — and consistently reproduce the same five production vulnerabilities. This field guide provides exact PostgreSQL RLS audit SQL, secret-hygiene rules, copy-paste CSP &amp; header configs, terminal <code>curl</code> checks, and CI/CD automation.
       </p>
       <div class="hero-acts">
-        <a class="btn btn-pri" href="https://shipbastion.com" target="_blank" rel="noopener">Audit Your Live URL Free &rarr;</a>
-        <a class="btn btn-dark" href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">Add GitHub Action (@v1)</a>
-        <a class="btn" href="#terminal-verify">Jump to curl Audit Script</a>
+        <a class="btn btn-pri" href="https://shipbastion.com/tools/supabase-rls-checker" target="_blank" rel="noopener">Free Supabase RLS Checker &rarr;</a>
+        <a class="btn btn-dark" href="https://www.youtube.com/playlist?list=PLCAqqx4mp45s" target="_blank" rel="noopener">Watch 3-Episode Playlist</a>
+        <a class="btn" href="https://shipbastion.com/tools/sourcemap-checker" target="_blank" rel="noopener">Free SourceMap Checker</a>
+        <a class="btn" href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener">100-App Benchmark</a>
+        <a class="btn" href="#terminal-verify">Jump to curl Script</a>
       </div>
     </div>
   </section>
@@ -162,7 +164,9 @@
       </div>
 
       <div class="scope-box">
-        <strong>Empirical Context:</strong> Metrics on this page come from our two strictly passive, anonymized 2026 cohorts: <a href="../indie-launch-benchmark-2026/">100 live Show HN launches</a> (Nov–Dec 2026) and <a href="../vibe-security-2026/">55 freshly pushed AI/vibe-coded web apps</a> (6,126 read-only checks). Every check below is non-destructive and safe to run against your own staging or production domain.
+        <strong>Empirical Context:</strong> Metrics on this page come from our two strictly passive, anonymized 2026 cohorts: our <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener"><strong>Interactive 100 Indie Apps Benchmark</strong></a> (<a href="../indie-launch-benchmark-2026/">Show HN raw dataset</a>) and <a href="../vibe-security-2026/">55 freshly pushed AI/vibe-coded web apps</a> (6,126 read-only checks). Every check below is non-destructive and safe to run against your own staging or production domain.
+        <br><br>
+        <strong>Free Live Tools &amp; Video Series:</strong> Test your app right now with our <a href="https://shipbastion.com/tools/supabase-rls-checker" target="_blank" rel="noopener"><strong>Supabase RLS Checker</strong></a> and <a href="https://shipbastion.com/tools/sourcemap-checker" target="_blank" rel="noopener"><strong>SourceMap Checker</strong></a>, or follow our <a href="https://www.youtube.com/playlist?list=PLCAqqx4mp45s" target="_blank" rel="noopener"><strong>3-episode Pre-Launch Security, DMARC &amp; AI Search YouTube Playlist</strong></a>.
       </div>
 
       <nav class="toc" aria-label="Table of Contents">
@@ -250,7 +254,7 @@ REVOKE EXECUTE ON FUNCTION public.admin_grant_credits(uuid, integer) FROM anon, 
 
       <div class="card">
         <h3>Step 1C — External Read-Only Self-Test (Safe <code>HEAD</code> Count Probe)</h3>
-        <p class="mut" style="margin:0;font-size:13.5px">Verify from outside your network that an unauthenticated client using your public <code>anon</code> key receives <code>0</code> rows on private tables (never downloads row bodies):</p>
+        <p class="mut" style="margin:0;font-size:13.5px">Verify from outside your network that an unauthenticated client using your public <code>anon</code> key receives <code>0</code> rows on private tables (never downloads row bodies) — or run our instant browser-based <a href="https://shipbastion.com/tools/supabase-rls-checker" target="_blank" rel="noopener"><strong>Free Supabase RLS Checker</strong></a>:</p>
         <pre class="code"><code>SUPABASE_URL="https://YOUR_PROJECT_REF.supabase.co"
 ANON_KEY="YOUR_PUBLIC_ANON_KEY"
 
@@ -409,7 +413,7 @@ done</code></pre>
       <h2 id="dotfiles-cves">4. Source Maps, Exposed Dotfiles &amp; Framework CVEs (Next.js CVE-2025-29927)</h2>
       <div class="card">
         <ul class="chk-list">
-          <li><strong>Disable public production source maps:</strong> Set <code>productionBrowserSourceMaps: false</code> in <code>next.config.mjs</code> and <code>build: { sourcemap: false }</code> in <code>vite.config.ts</code> (or upload <code>.map</code> files privately to Sentry and delete them before deploy).</li>
+          <li><strong>Disable public production source maps:</strong> Set <code>productionBrowserSourceMaps: false</code> in <code>next.config.mjs</code> and <code>build: { sourcemap: false }</code> in <code>vite.config.ts</code> (or upload <code>.map</code> files privately to Sentry and delete them before deploy). Test your live domain free with our <a href="https://shipbastion.com/tools/sourcemap-checker" target="_blank" rel="noopener"><strong>SourceMap Checker</strong></a>.</li>
           <li><strong>Patch Next.js middleware bypass (<code>CVE-2025-29927</code>):</strong> Ensure Next.js is at least <code>14.2.25+</code> or <code>15.2.3+</code> (or <code>16.x</code>), strip external <code>x-middleware-subrequest</code> headers at Nginx/Caddy, and always verify session ownership inside your actual API route or Server Action.</li>
           <li><strong>Block dotfiles &amp; backup files on self-hosted servers:</strong> Deny <code>/.env</code>, <code>/.git/</code>, <code>/.DS_Store</code>, and <code>*.bak</code> at the web server layer (<code>location ~ /\.(?!well-known) { deny all; }</code> in Nginx).</li>
           <li><strong>Audit CORS &amp; session cookies:</strong> Never pair <code>Access-Control-Allow-Credentials: true</code> with reflected arbitrary <code>Origin</code> headers. Ensure auth cookies set <code>HttpOnly; Secure; SameSite=Lax</code> (or <code>Strict</code>).</li>
@@ -498,13 +502,14 @@ curl -sSL --max-time 10 "https://$DOMAIN/" \
       </div>
 
       <div class="cta-panel">
-        <div style="max-width:650px">
+        <div style="max-width:620px">
           <h3 style="margin:0 0 6px;font-size:18px">Run a Complete 6-Phase Passive Audit in 4 Seconds</h3>
-          <p style="margin:0;color:var(--ink2);font-size:14px">Test TLS 443, up to 24 JS bundles across 52 secret signatures, 28 SPA-filtered endpoint probes, read-only Supabase RLS &amp; Firebase rules, and 10 Mozilla Observatory headers with zero signup at <a href="https://shipbastion.com" target="_blank" rel="noopener"><strong>shipbastion.com</strong></a>.</p>
+          <p style="margin:0;color:var(--ink2);font-size:14px">Test Supabase RLS free with our <a href="https://shipbastion.com/tools/supabase-rls-checker" target="_blank" rel="noopener"><strong>Supabase RLS Checker</strong></a>, scan bundles with the <a href="https://shipbastion.com/tools/sourcemap-checker" target="_blank" rel="noopener"><strong>SourceMap Checker</strong></a>, benchmark against <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener"><strong>100 live indie apps</strong></a>, or watch the <a href="https://www.youtube.com/playlist?list=PLCAqqx4mp45s" target="_blank" rel="noopener"><strong>3-episode YouTube playlist</strong></a>.</p>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-pri" href="https://shipbastion.com" target="_blank" rel="noopener">Scan Your App Free &rarr;</a>
-          <a class="btn" href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">GitHub Action</a>
+          <a class="btn btn-pri" href="https://shipbastion.com/tools/supabase-rls-checker" target="_blank" rel="noopener">Supabase RLS Checker &rarr;</a>
+          <a class="btn" href="https://shipbastion.com/tools/sourcemap-checker" target="_blank" rel="noopener">SourceMap Checker</a>
+          <a class="btn btn-dark" href="https://www.youtube.com/playlist?list=PLCAqqx4mp45s" target="_blank" rel="noopener">3-Episode Playlist</a>
         </div>
       </div>
 
@@ -541,11 +546,13 @@ curl -sSL --max-time 10 "https://$DOMAIN/" \
       <div>&copy; 2026 ShipBastion &middot; Open Launch Readiness Benchmarks &amp; Reference Guides</div>
       <div class="ft-links">
         <a href="../index.html">Hub</a>
-        <a href="../indie-launch-benchmark-2026/">Show HN Study</a>
+        <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener">100-App Benchmark</a>
+        <a href="https://shipbastion.com/tools/supabase-rls-checker" target="_blank" rel="noopener">Supabase RLS Checker</a>
+        <a href="https://shipbastion.com/tools/sourcemap-checker" target="_blank" rel="noopener">SourceMap Checker</a>
+        <a href="https://www.youtube.com/playlist?list=PLCAqqx4mp45s" target="_blank" rel="noopener">3-Episode YouTube Playlist</a>
         <a href="../llms-txt-and-ai-crawler-guide-2026/">llms.txt Guide</a>
         <a href="../dmarc-spf-dkim-saas-guide-2026/">DMARC Guide</a>
         <a href="https://shipbastion.com" target="_blank" rel="noopener">ShipBastion</a>
-        <a href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">GitHub Action</a>
       </div>
     </div>
   </footer>

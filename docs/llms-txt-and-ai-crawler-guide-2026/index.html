@@ -44,7 +44,7 @@
         "headline": "How to Configure /llms.txt, OAI-SearchBot, and PerplexityBot for SaaS Apps in 2026 (Plus Fixing SPA Soft-404s)",
         "description": "Production 2026 technical guide to Generative Engine Optimization (GEO) for SaaS: configuring robots.txt for AI search vs. training crawlers, authoring /llms.txt, eliminating SPA HTML soft-404s, adding Schema.org JSON-LD, and verifying with curl and CI/CD.",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-05",
+        "dateModified": "2026-12-06",
         "author": {"@type": "Organization", "name": "ShipBastion Engineering"},
         "publisher": {"@type": "Organization", "name": "ShipBastion", "url": "https://shipbastion.com"},
         "mainEntityOfPage": "https://zcoldwater.github.io/launch-audit-reports/llms-txt-and-ai-crawler-guide-2026/",
@@ -129,9 +129,10 @@
         AI search referrals convert at a multiple of generic organic clicks because users arrive with exact solution intent. This reference covers the exact <code>robots.txt</code> bot split, production <code>/llms.txt</code> templates, fixing SPA catch-all HTML soft-404s on Vercel/Netlify/Cloudflare/Nginx, Schema.org JSON-LD, and terminal <code>curl</code> verification.
       </p>
       <div class="hero-acts">
-        <a class="btn btn-pri" href="https://shipbastion.com" target="_blank" rel="noopener">Audit Your Site's AI Search Readiness &rarr;</a>
-        <a class="btn btn-dark" href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">Add GitHub Action (@v1)</a>
-        <a class="btn" href="#curl-verify">Jump to curl Verification Script</a>
+        <a class="btn btn-pri" href="https://shipbastion.com/tools/ai-crawler-check" target="_blank" rel="noopener">Free AI Crawler Check &rarr;</a>
+        <a class="btn btn-dark" href="https://www.youtube.com/watch?v=R2EB_D9RQXY" target="_blank" rel="noopener">Watch 3-Min Walkthrough</a>
+        <a class="btn" href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener">100-App Benchmark</a>
+        <a class="btn" href="#curl-verify">Jump to curl Script</a>
       </div>
     </div>
   </section>
@@ -159,6 +160,8 @@
 
       <div class="scope-box">
         <strong>Why Technical Crawlability Beats Keyword Stuffing:</strong> Unlike legacy search bots that execute full headless Chromium passes on every page, live AI retrieval agents (<code>OAI-SearchBot</code>, <code>ChatGPT-User</code>, <code>PerplexityBot</code>, <code>Claude-SearchBot</code>) operate under tight latency budgets. They prefer fast static HTML, clean Markdown at <code>/llms.txt</code>, valid XML sitemaps, and explicit Schema.org JSON-LD — and silently skip domains gated behind JS-only shells or accidental WAF blocks.
+        <br><br>
+        <strong>Free Live Tool &amp; Video Companion:</strong> Test all 10 AI search crawlers and detect <code>/llms.txt</code> SPA soft-404s instantly with our <a href="https://shipbastion.com/tools/ai-crawler-check" target="_blank" rel="noopener"><strong>AI Crawler Check</strong></a>, explore live findings in our <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener"><strong>Interactive 100 Indie Apps Benchmark</strong></a>, or watch the <a href="https://www.youtube.com/watch?v=R2EB_D9RQXY" target="_blank" rel="noopener"><strong>3-minute YouTube walkthrough</strong></a>.
       </div>
 
       <nav class="toc" aria-label="Table of Contents">
@@ -393,7 +396,7 @@ export function GET() {
       <h2 id="spa-soft-404">4. Fixing the SPA Soft-404 Trap (Why 8% of Apps Serve HTML at <code>/llms.txt</code>)</h2>
       <div class="prose">
         <p>
-          In our <a href="../indie-launch-benchmark-2026/">N=100 Show HN audit</a>, <strong>8% of live apps returned HTTP 200 OK with <code>&lt;!doctype html&gt;&lt;div id="root"&gt;&lt;/div&gt;</code></strong> when requesting <code>/llms.txt</code>, and 4% did the exact same thing on <code>/robots.txt</code> and <code>/sitemap.xml</code>. This happens whenever a Vite/React/Vue SPA uses a greedy catch-all rewrite to <code>/index.html</code>. Crawlers see HTTP 200, parse garbage HTML instead of Markdown or XML, and drop your site's machine-readable metadata.
+          In our <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener"><strong>Interactive 100 Indie Apps Benchmark</strong></a> (<a href="../indie-launch-benchmark-2026/">Show HN raw dataset</a>), <strong>8% of live apps returned HTTP 200 OK with <code>&lt;!doctype html&gt;&lt;div id="root"&gt;&lt;/div&gt;</code></strong> when requesting <code>/llms.txt</code>, and 4% did the exact same thing on <code>/robots.txt</code> and <code>/sitemap.xml</code>. This happens whenever a Vite/React/Vue SPA uses a greedy catch-all rewrite to <code>/index.html</code>. Crawlers see HTTP 200, parse garbage HTML instead of Markdown or XML, and drop your site's machine-readable metadata. Check your live domain in 3 seconds with our free <a href="https://shipbastion.com/tools/ai-crawler-check" target="_blank" rel="noopener"><strong>AI Crawler Check</strong></a>.
         </p>
       </div>
 
@@ -538,13 +541,14 @@ curl -sSL --max-time 10 "https://$DOMAIN/" | grep -ci 'application/ld+json' | xa
       </div>
 
       <div class="cta-panel">
-        <div style="max-width:650px">
+        <div style="max-width:620px">
           <h3 style="margin:0 0 6px;font-size:18px">Test Your Domain's Live AI Search, Security &amp; Email Posture</h3>
-          <p style="margin:0;color:var(--ink2);font-size:14px">Run an instant passive audit across <code>/llms.txt</code>, 10 AI crawlers, Schema.org JSON-LD, TLS/CSP security headers, and SPF/DKIM/DMARC with zero signup at <a href="https://shipbastion.com" target="_blank" rel="noopener"><strong>shipbastion.com</strong></a>.</p>
+          <p style="margin:0;color:var(--ink2);font-size:14px">Verify <code>/llms.txt</code> and 10 AI search bots free with our <a href="https://shipbastion.com/tools/ai-crawler-check" target="_blank" rel="noopener"><strong>AI Crawler Check</strong></a>, explore our <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener"><strong>100 Indie Apps Benchmark</strong></a>, or watch the <a href="https://www.youtube.com/watch?v=R2EB_D9RQXY" target="_blank" rel="noopener"><strong>3-minute YouTube walkthrough</strong></a>.</p>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-pri" href="https://shipbastion.com" target="_blank" rel="noopener">Run Free Live Scan &rarr;</a>
+          <a class="btn btn-pri" href="https://shipbastion.com/tools/ai-crawler-check" target="_blank" rel="noopener">AI Crawler Check &rarr;</a>
           <a class="btn" href="https://cite.shipbastion.com/generator" target="_blank" rel="noopener">Free /llms.txt Generator</a>
+          <a class="btn btn-dark" href="https://www.youtube.com/watch?v=R2EB_D9RQXY" target="_blank" rel="noopener">3-Min Video</a>
         </div>
       </div>
 
@@ -581,11 +585,12 @@ curl -sSL --max-time 10 "https://$DOMAIN/" | grep -ci 'application/ld+json' | xa
       <div>&copy; 2026 ShipBastion &middot; Open Launch Readiness Benchmarks &amp; Reference Guides</div>
       <div class="ft-links">
         <a href="../index.html">Hub</a>
-        <a href="../indie-launch-benchmark-2026/">Show HN Study</a>
+        <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener">100-App Benchmark</a>
+        <a href="https://shipbastion.com/tools/ai-crawler-check" target="_blank" rel="noopener">AI Crawler Check</a>
+        <a href="https://www.youtube.com/watch?v=R2EB_D9RQXY" target="_blank" rel="noopener">3-Min YouTube Walkthrough</a>
         <a href="../vibe-coding-security-checklist-2026/">Vibe Security Checklist</a>
         <a href="../dmarc-spf-dkim-saas-guide-2026/">DMARC Guide</a>
         <a href="https://shipbastion.com" target="_blank" rel="noopener">ShipBastion</a>
-        <a href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">GitHub Action</a>
       </div>
     </div>
   </footer>

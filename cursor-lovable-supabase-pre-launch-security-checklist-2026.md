@@ -2,9 +2,9 @@
 
 > **Last updated:** December 2026 · **Applies to:** Cursor, Lovable, Bolt, v0, Next.js (App Router), Vite/React SPAs, Supabase (PostgreSQL, PostgREST, Auth, Storage, Realtime, Edge Functions), Vercel, Netlify, and Cloudflare Pages.
 >
-> **Run an automated passive audit in 10 seconds:** [ShipBastion Web Scanner](https://shipbastion.com) · **CI/CD PR Gate:** [`zColdWater/shipbastion-action@v1`](https://github.com/zColdWater/shipbastion-action) · **Cursor / Claude MCP:** [`https://api.shipbastion.com/mcp`](https://github.com/zColdWater/shipbastion-mcp) · **60s Demo:** [YouTube Short](https://youtube.com/shorts/E04E_xEnZP0)
+> **Run an automated passive audit in 10 seconds:** [ShipBastion Web Scanner](https://shipbastion.com) · **Free Live Tools:** [Supabase RLS Checker](https://shipbastion.com/tools/supabase-rls-checker) · [SourceMap Checker](https://shipbastion.com/tools/sourcemap-checker) · **Benchmark:** [100 Indie Apps Study](https://shipbastion.com/benchmarks/100-indie-apps) · **4-Min Video Walkthrough:** [Cursor & Lovable Security Fixes on YouTube](https://www.youtube.com/watch?v=_JVPpd24szI) · **CI/CD Gate:** [`zColdWater/shipbastion-action@v1`](https://github.com/zColdWater/shipbastion-action) · **Cursor / Claude MCP:** [`https://api.shipbastion.com/mcp`](https://github.com/zColdWater/shipbastion-mcp)
 
-Shipping a full-stack SaaS with **Cursor**, **Lovable**, and **Supabase** now takes hours instead of months — which means security mistakes that used to surface during multi-week code reviews now go straight to production. In our passive 2026 audits across [100 live Show HN launches](https://zcoldwater.github.io/launch-audit-reports/indie-launch-benchmark-2026/) and [55 freshly shipped AI-built web apps](https://zcoldwater.github.io/launch-audit-reports/vibe-security-2026/), **75% shipped without an enforcing Content-Security-Policy**, **40% emitted 0 of 5 baseline HTTP security headers**, **20% exposed live Supabase backends**, and **3.6% leaked client-side secret keys** in public JavaScript bundles.
+Shipping a full-stack SaaS with **Cursor**, **Lovable**, and **Supabase** now takes hours instead of months — which means security mistakes that used to surface during multi-week code reviews now go straight to production. In our passive 2026 audits across [100 live Show HN launches](https://shipbastion.com/benchmarks/100-indie-apps) ([raw GitHub Pages dataset](https://zcoldwater.github.io/launch-audit-reports/indie-launch-benchmark-2026/)) and [55 freshly shipped AI-built web apps](https://zcoldwater.github.io/launch-audit-reports/vibe-security-2026/), **75% shipped without an enforcing Content-Security-Policy**, **40% emitted 0 of 5 baseline HTTP security headers**, **20% exposed live Supabase backends**, and **3.6% leaked client-side secret keys** in public JavaScript bundles.
 
 Every check below is **read-only, non-destructive**, and includes the exact **PostgreSQL SQL**, **`curl`**, or **`dig`** command needed to verify and fix your own app before launch.
 
@@ -149,6 +149,8 @@ done
 
 If `content-range: 0-0/412` (or `*/412`) appears on a private table, **unauthenticated visitors can read those 412 rows right now**.
 
+> **Zero-signup browser check:** Run the free read-only [ShipBastion Supabase RLS Checker](https://shipbastion.com/tools/supabase-rls-checker) on your live URL to probe PostgREST table exposure automatically in seconds.
+
 ---
 
 ## 2. Lovable (`VITE_*`) and Cursor (`NEXT_PUBLIC_*`) Bundle Secrets, Source Maps & Edge Functions
@@ -197,6 +199,8 @@ for path in $JS_URLS; do
 done
 echo "Bundle & source map audit complete."
 ```
+
+> **Zero-signup browser check:** Inspect every live production JavaScript bundle for exposed `.js.map` files and leaked client secrets with the free [ShipBastion SourceMap Checker](https://shipbastion.com/tools/sourcemap-checker).
 
 ### 2.2 Disable Public Source Maps in Production
 
@@ -408,13 +412,15 @@ Connect the zero-install remote Streamable HTTP MCP server directly in Cursor (`
 }
 ```
 
-Or run a free, zero-signup live scan on any public URL right now at **[https://shipbastion.com](https://shipbastion.com)** (watch the 60-second walkthrough on [YouTube Shorts](https://youtube.com/shorts/E04E_xEnZP0)).
+Or run a free, zero-signup live scan on any public URL right now with **[ShipBastion](https://shipbastion.com)**, our standalone **[Supabase RLS Checker](https://shipbastion.com/tools/supabase-rls-checker)** and **[SourceMap Checker](https://shipbastion.com/tools/sourcemap-checker)**, explore the interactive **[100 Indie Apps Launch Benchmark](https://shipbastion.com/benchmarks/100-indie-apps)**, or watch the **[4-Minute Bright YouTube Walkthrough](https://www.youtube.com/watch?v=_JVPpd24szI)**.
 
 ---
 
-### Related 2026 Engineering Guides
+### Related 2026 Engineering Guides & Live Tools
 
+- [Free Supabase RLS Exposure Checker](https://shipbastion.com/tools/supabase-rls-checker) · [Free Production SourceMap Checker](https://shipbastion.com/tools/sourcemap-checker)
+- [Interactive 100 Indie Apps Launch Readiness Benchmark (2026)](https://shipbastion.com/benchmarks/100-indie-apps) ([raw GitHub Pages dataset](https://zcoldwater.github.io/launch-audit-reports/indie-launch-benchmark-2026/))
+- [4-Min YouTube Walkthrough: Cursor & Lovable Apps Leak API Keys — 4 Pre-Launch Fixes](https://www.youtube.com/watch?v=_JVPpd24szI)
 - [The 2026 Vibe-Coding Security Checklist (HTML Edition)](https://zcoldwater.github.io/launch-audit-reports/vibe-coding-security-checklist-2026/)
 - [How to Configure `/llms.txt`, `OAI-SearchBot`, and `PerplexityBot` in 2026](https://zcoldwater.github.io/launch-audit-reports/llms-txt-and-ai-crawler-guide-2026/)
 - [Moving SaaS Email from DMARC `p=none` to `p=reject` Without Breaking Resend or Postmark](https://zcoldwater.github.io/launch-audit-reports/dmarc-spf-dkim-saas-guide-2026/)
-- [2026 Indie App Launch Readiness Benchmark (N = 100 Live Show HN Apps)](https://zcoldwater.github.io/launch-audit-reports/indie-launch-benchmark-2026/)

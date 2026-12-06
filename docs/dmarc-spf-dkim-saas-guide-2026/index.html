@@ -44,7 +44,7 @@
         "headline": "Moving SaaS Email from DMARC p=none to p=reject Without Breaking Resend, Postmark, or Google Workspace",
         "description": "Step-by-step DNS and deliverability engineering guide for enforcing DMARC p=reject across Google Workspace, Resend, and Postmark without dropping OTPs, receipts, or team mail.",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-05",
+        "dateModified": "2026-12-06",
         "author": {"@type": "Organization", "name": "ShipBastion Engineering"},
         "publisher": {"@type": "Organization", "name": "ShipBastion", "url": "https://shipbastion.com"},
         "mainEntityOfPage": "https://zcoldwater.github.io/launch-audit-reports/dmarc-spf-dkim-saas-guide-2026/",
@@ -129,9 +129,11 @@
         Leaving DMARC at <code>p=none</code> allows anyone on the internet to spoof password resets and invoices from your domain — yet jumping straight to <code>p=reject</code> without checking alignment breaks live auth emails. Here is the exact multi-provider DNS architecture, SPF lookup budget, 4-stage rollout, and <code>dig</code> verification script.
       </p>
       <div class="hero-acts">
-        <a class="btn btn-pri" href="https://shipbastion.com" target="_blank" rel="noopener">Audit Your Domain's SPF/DKIM/DMARC Free &rarr;</a>
-        <a class="btn btn-dark" href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">Add GitHub Action (@v1)</a>
-        <a class="btn" href="#dig-verify">Jump to dig Verification Script</a>
+        <a class="btn btn-pri" href="https://shipbastion.com/tools/dmarc-analyzer" target="_blank" rel="noopener">Free DMARC Analyzer &rarr;</a>
+        <a class="btn btn-dark" href="https://www.youtube.com/watch?v=6ALu1-PxCC8" target="_blank" rel="noopener">Watch 3-Min Walkthrough</a>
+        <a class="btn" href="https://shipbastion.com/tools/spf-flattener" target="_blank" rel="noopener">Free SPF Flattener</a>
+        <a class="btn" href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener">100-App Benchmark</a>
+        <a class="btn" href="#dig-verify">Jump to dig Script</a>
       </div>
     </div>
   </section>
@@ -159,6 +161,8 @@
 
       <div class="scope-box">
         <strong>The Core Mental Model:</strong> DMARC does <em>not</em> just check whether SPF or DKIM passed — it checks whether the domain authenticated by SPF (<code>RFC 5321 Return-Path</code>) or DKIM (<code>d=</code> signature tag) <strong>aligns with the human-visible <code>Header From</code> domain</strong>. Under relaxed alignment (<code>adkim=r; aspf=r</code>), subdomains like <code>send.yourdomain.com</code> align with <code>yourdomain.com</code>.
+        <br><br>
+        <strong>Free Live Tools &amp; Video Companion:</strong> Inspect your DNS instantly with the <a href="https://shipbastion.com/tools/dmarc-analyzer" target="_blank" rel="noopener"><strong>DMARC Analyzer</strong></a> and <a href="https://shipbastion.com/tools/spf-flattener" target="_blank" rel="noopener"><strong>SPF Flattener</strong></a>, see how 100 real indie apps scored in our <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener"><strong>Interactive 100 Indie Apps Benchmark</strong></a>, or watch the <a href="https://www.youtube.com/watch?v=6ALu1-PxCC8" target="_blank" rel="noopener"><strong>3-minute YouTube walkthrough</strong></a>.
       </div>
 
       <nav class="toc" aria-label="Table of Contents">
@@ -242,7 +246,7 @@ _dmarc               TXT  "v=DMARC1; p=reject; sp=reject; pct=100; adkim=r; aspf
       <h2 id="spf-budget">2. SPF 10-Lookup Budget: Why Stacking SaaS Includes Causes Silent <code>PermError</code></h2>
       <div class="prose">
         <p>
-          RFC 7208 enforces a strict ceiling of <strong>10 DNS-querying mechanisms</strong> (<code>include</code>, <code>a</code>, <code>mx</code>, <code>ptr</code>, <code>exists</code>, <code>redirect</code>) including every nested include. In our <a href="../index.html">228-domain SaaS benchmark</a>, even well-funded companies silently crossed 11+ lookups and failed SPF globally.
+          RFC 7208 enforces a strict ceiling of <strong>10 DNS-querying mechanisms</strong> (<code>include</code>, <code>a</code>, <code>mx</code>, <code>ptr</code>, <code>exists</code>, <code>redirect</code>) including every nested include. In our <a href="../index.html">228-domain SaaS benchmark</a> and <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener">100 Indie Apps benchmark</a>, even well-funded companies silently crossed 11+ lookups and failed SPF globally. Count your recursive lookup tree or flatten over-budget records instantly with the free <a href="https://shipbastion.com/tools/spf-flattener" target="_blank" rel="noopener"><strong>ShipBastion SPF Flattener</strong></a>.
         </p>
       </div>
 
@@ -407,13 +411,14 @@ jobs:
       </div>
 
       <div class="cta-panel">
-        <div style="max-width:650px">
+        <div style="max-width:620px">
           <h3 style="margin:0 0 6px;font-size:18px">Verify Your Recursive SPF Lookup Depth, DKIM &amp; DMARC Live</h3>
-          <p style="margin:0;color:var(--ink2);font-size:14px">Run a free passive launch audit across Email DNS, Security headers/secrets, and <code>/llms.txt</code> at <a href="https://shipbastion.com" target="_blank" rel="noopener"><strong>shipbastion.com</strong></a>, or flatten over-budget SPF records free at <a href="https://inbox.shipbastion.com/spf-flattener" target="_blank" rel="noopener"><strong>inbox.shipbastion.com/spf-flattener</strong></a>.</p>
+          <p style="margin:0;color:var(--ink2);font-size:14px">Inspect your live policy with our free <a href="https://shipbastion.com/tools/dmarc-analyzer" target="_blank" rel="noopener"><strong>DMARC Analyzer</strong></a>, flatten over-budget SPF records with our <a href="https://shipbastion.com/tools/spf-flattener" target="_blank" rel="noopener"><strong>SPF Flattener</strong></a>, compare against the <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener"><strong>100 Indie Apps Benchmark</strong></a>, or watch the <a href="https://www.youtube.com/watch?v=6ALu1-PxCC8" target="_blank" rel="noopener"><strong>3-min YouTube walkthrough</strong></a>.</p>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-pri" href="https://shipbastion.com" target="_blank" rel="noopener">Audit Your Domain Free &rarr;</a>
-          <a class="btn" href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">GitHub Action (@v1)</a>
+          <a class="btn btn-pri" href="https://shipbastion.com/tools/dmarc-analyzer" target="_blank" rel="noopener">DMARC Analyzer &rarr;</a>
+          <a class="btn" href="https://shipbastion.com/tools/spf-flattener" target="_blank" rel="noopener">SPF Flattener</a>
+          <a class="btn btn-dark" href="https://www.youtube.com/watch?v=6ALu1-PxCC8" target="_blank" rel="noopener">3-Min Video</a>
         </div>
       </div>
 
@@ -450,11 +455,13 @@ jobs:
       <div>&copy; 2026 ShipBastion &middot; Open Launch Readiness Benchmarks &amp; Reference Guides</div>
       <div class="ft-links">
         <a href="../index.html">Hub</a>
-        <a href="../indie-launch-benchmark-2026/">Show HN Study</a>
+        <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener">100-App Benchmark</a>
+        <a href="https://shipbastion.com/tools/dmarc-analyzer" target="_blank" rel="noopener">DMARC Analyzer</a>
+        <a href="https://shipbastion.com/tools/spf-flattener" target="_blank" rel="noopener">SPF Flattener</a>
+        <a href="https://www.youtube.com/watch?v=6ALu1-PxCC8" target="_blank" rel="noopener">3-Min YouTube Walkthrough</a>
         <a href="../vibe-coding-security-checklist-2026/">Vibe Security Checklist</a>
         <a href="../llms-txt-and-ai-crawler-guide-2026/">llms.txt Guide</a>
         <a href="https://shipbastion.com" target="_blank" rel="noopener">ShipBastion</a>
-        <a href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">GitHub Action</a>
       </div>
     </div>
   </footer>

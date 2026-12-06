@@ -22,7 +22,7 @@
     pre.code code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
     .toc{background:var(--bg-sub);border:1px solid var(--bd);border-radius:12px;padding:16px 20px;margin:18px 0 26px}
     .toc ol{margin:8px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 20px;font-size:13.5px}
-    .callout{background:var(--bg-sub);border-left:4px solid var(--pri);border-radius:8px;padding:14px 16px;margin:16px 0;font-size:14px;color:var(--ink2)}
+    .callout{background:var(--bg-sub);border:1px solid var(--bd);border-left:4px solid var(--brand);border-radius:8px;padding:14px 16px;margin:16px 0;font-size:14px;color:var(--ink2)}
   </style>
   <script type="application/ld+json">
   {
@@ -101,15 +101,20 @@
         Exact read-only PostgreSQL RLS, <code>security_invoker</code> view, <code>SECURITY DEFINER</code> RPC, Storage, and Realtime SQL audits — plus <code>curl</code> JS bundle secret &amp; <code>.js.map</code> probes, Supabase-safe CSP headers, custom SMTP DMARC <code>dig</code> checks, and 5-line CI automation.
       </p>
       <div class="hero-acts">
-        <a class="btn btn-pri" href="https://shipbastion.com" target="_blank" rel="noopener">Audit Your Live URL Free &rarr;</a>
-        <a class="btn btn-dark" href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">Add GitHub Action (@v1)</a>
-        <a class="btn" href="https://github.com/zColdWater/launch-audit-reports/blob/main/cursor-lovable-supabase-pre-launch-security-checklist-2026.md" target="_blank" rel="noopener">View Markdown on GitHub</a>
+        <a class="btn btn-pri" href="https://shipbastion.com/tools/supabase-rls-checker" target="_blank" rel="noopener">Free Supabase RLS Checker &rarr;</a>
+        <a class="btn btn-dark" href="https://www.youtube.com/watch?v=_JVPpd24szI" target="_blank" rel="noopener">Watch 4-Min Walkthrough</a>
+        <a class="btn" href="https://shipbastion.com/tools/sourcemap-checker" target="_blank" rel="noopener">Free SourceMap Checker</a>
+        <a class="btn" href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener">100-App Benchmark</a>
+        <a class="btn" href="https://github.com/zColdWater/launch-audit-reports/blob/main/cursor-lovable-supabase-pre-launch-security-checklist-2026.md" target="_blank" rel="noopener">View Markdown</a>
       </div>
     </div>
   </section>
 
   <main class="wrap">
     <article>
+      <div class="scope-box">
+        <strong>Interactive Tools &amp; Video Companion:</strong> Prefer an instant read-only browser check? Run our free <a href="https://shipbastion.com/tools/supabase-rls-checker" target="_blank" rel="noopener"><strong>Supabase RLS Checker</strong></a> and <a href="https://shipbastion.com/tools/sourcemap-checker" target="_blank" rel="noopener"><strong>SourceMap Checker</strong></a>, explore our <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener"><strong>Interactive 100 Indie Apps Benchmark</strong></a>, or watch the <a href="https://www.youtube.com/watch?v=_JVPpd24szI" target="_blank" rel="noopener"><strong>4-minute YouTube walkthrough</strong></a>.
+      </div>
       <nav class="toc" aria-label="Table of Contents">
         <strong>In this 2026 checklist:</strong>
         <ol>
@@ -172,6 +177,7 @@ ALTER FUNCTION public.handle_new_user() SET search_path = public, pg_temp;</code
 
       <section id="postgrest-curl">
         <h2>2. External Read-Only PostgREST <code>curl</code> Exposure Probe</h2>
+        <p>Run this read-only terminal probe with your public <code>anon</code> key, or check your deployed URL automatically in 5 seconds with the free <a href="https://shipbastion.com/tools/supabase-rls-checker" target="_blank" rel="noopener"><strong>ShipBastion Supabase RLS Checker</strong></a>:</p>
         <pre class="code"><code>SUPABASE_URL="https://&lt;project-ref&gt;.supabase.co"
 ANON_KEY="&lt;your-public-anon-key&gt;"
 
@@ -202,7 +208,7 @@ for path in $JS_URLS; do
     echo "CRITICAL: Live secret pattern detected in ${url}"
   fi
 done</code></pre>
-        <p>Disable public source maps in <code>vite.config.ts</code> (<code>build: { sourcemap: false }</code>) and <code>next.config.ts</code> (<code>productionBrowserSourceMaps: false</code>, <code>poweredByHeader: false</code>), and enforce <code>verify_jwt = true</code> on authenticated functions in <code>supabase/config.toml</code>.</p>
+        <p>Disable public source maps in <code>vite.config.ts</code> (<code>build: { sourcemap: false }</code>) and <code>next.config.ts</code> (<code>productionBrowserSourceMaps: false</code>, <code>poweredByHeader: false</code>), and enforce <code>verify_jwt = true</code> on authenticated functions in <code>supabase/config.toml</code>. Verify zero exposed <code>.js.map</code> bundles online with our free <a href="https://shipbastion.com/tools/sourcemap-checker" target="_blank" rel="noopener"><strong>SourceMap Checker</strong></a>.</p>
       </section>
 
       <section id="headers-csp">
@@ -271,13 +277,33 @@ alwaysApply: true
   with:
     url: https://yourapp.com
     fail-below-grade: C</code></pre>
-        <p>Or connect our zero-install Remote MCP Server in Cursor / Claude Code / Windsurf via <a href="https://github.com/zColdWater/shipbastion-mcp" target="_blank" rel="noopener"><code>zColdWater/shipbastion-mcp</code></a> (<code>https://api.shipbastion.com/mcp</code>), run an instant passive scan at <a href="https://shipbastion.com" target="_blank" rel="noopener">shipbastion.com</a>, or watch the <a href="https://youtube.com/shorts/E04E_xEnZP0" target="_blank" rel="noopener">60-second YouTube Short walkthrough</a>.</p>
+        <p>Or connect our zero-install Remote MCP Server in Cursor / Claude Code / Windsurf via <a href="https://github.com/zColdWater/shipbastion-mcp" target="_blank" rel="noopener"><code>zColdWater/shipbastion-mcp</code></a> (<code>https://api.shipbastion.com/mcp</code>), run an instant passive scan at <a href="https://shipbastion.com" target="_blank" rel="noopener">shipbastion.com</a>, check our <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener">Interactive 100 Indie Apps Benchmark</a>, or watch the <a href="https://www.youtube.com/watch?v=_JVPpd24szI" target="_blank" rel="noopener">4-minute YouTube walkthrough</a>.</p>
       </section>
+
+      <div class="cta-panel">
+        <div style="max-width:620px">
+          <h3 style="margin:0 0 6px;font-size:18px">Verify Supabase RLS, Source Maps &amp; Security Headers Free</h3>
+          <p style="margin:0;color:var(--ink2);font-size:14px">Run instant zero-signup checks with our <a href="https://shipbastion.com/tools/supabase-rls-checker" target="_blank" rel="noopener"><strong>Supabase RLS Checker</strong></a> and <a href="https://shipbastion.com/tools/sourcemap-checker" target="_blank" rel="noopener"><strong>SourceMap Checker</strong></a>, compare against <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener"><strong>100 live indie apps</strong></a>, or follow the <a href="https://www.youtube.com/watch?v=_JVPpd24szI" target="_blank" rel="noopener"><strong>4-min YouTube walkthrough</strong></a>.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-pri" href="https://shipbastion.com/tools/supabase-rls-checker" target="_blank" rel="noopener">Supabase RLS Checker &rarr;</a>
+          <a class="btn" href="https://shipbastion.com/tools/sourcemap-checker" target="_blank" rel="noopener">SourceMap Checker</a>
+          <a class="btn btn-dark" href="https://www.youtube.com/watch?v=_JVPpd24szI" target="_blank" rel="noopener">4-Min Video</a>
+        </div>
+      </div>
     </article>
   </main>
 
-  <footer class="foot"><div class="wrap">
-    <p>Published by <a href="https://shipbastion.com" target="_blank" rel="noopener">ShipBastion</a> &middot; <a href="../index.html">Launch Audit Benchmark Hub</a> &middot; <a href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">GitHub Action</a> &middot; <a href="https://github.com/zColdWater/shipbastion-mcp" target="_blank" rel="noopener">MCP Server</a></p>
+  <footer class="ft"><div class="wrap ft-row">
+    <div>Published by <a href="https://shipbastion.com" target="_blank" rel="noopener">ShipBastion</a></div>
+    <div class="ft-links">
+      <a href="../index.html">Hub</a>
+      <a href="https://shipbastion.com/benchmarks/100-indie-apps" target="_blank" rel="noopener">100-App Benchmark</a>
+      <a href="https://shipbastion.com/tools/supabase-rls-checker" target="_blank" rel="noopener">RLS Checker</a>
+      <a href="https://shipbastion.com/tools/sourcemap-checker" target="_blank" rel="noopener">SourceMap Checker</a>
+      <a href="https://www.youtube.com/watch?v=_JVPpd24szI" target="_blank" rel="noopener">4-Min YouTube Walkthrough</a>
+      <a href="https://github.com/zColdWater/shipbastion-action" target="_blank" rel="noopener">GitHub Action</a>
+    </div>
   </div></footer>
 </body>
 </html>
